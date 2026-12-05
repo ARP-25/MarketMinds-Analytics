@@ -1,7 +1,7 @@
 (() => {
     const root = document.documentElement;
     const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
-    const themeNames = ['system', 'light', 'dark'];
+    const themeNames = ['light', 'dark'];
 
     function applyTheme(preference, savePreference = false) {
         const theme = preference === 'system'
@@ -35,7 +35,7 @@
 
         if (savePreference) {
             try {
-                window.localStorage.setItem('siteTheme', preference);
+                window.localStorage.setItem('siteThemeV2', preference);
             } catch (error) {
                 // The selected theme remains active until this page is closed.
             }
@@ -139,7 +139,7 @@
         const themeButton = document.getElementById('siteThemeToggle');
         if (themeButton) {
             themeButton.addEventListener('click', () => {
-                const currentPreference = root.dataset.themePreference || 'system';
+                const currentPreference = root.dataset.themePreference || 'dark';
                 const nextPreference = themeNames[
                     (themeNames.indexOf(currentPreference) + 1) % themeNames.length
                 ];
