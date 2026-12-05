@@ -233,7 +233,7 @@ def process_checkout(request, bag, payment_method_id, customer_id):
             status__in=['active']
         ).exists():
             messages.error(request, f"You already have an active subscription for {subscription_plan.title}.")
-            continue
+            return False
         success = process_or_renew_subscription(request, customer_id, payment_method_id, subscription_plan)
         if not success:
             return False
