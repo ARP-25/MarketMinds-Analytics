@@ -8,6 +8,7 @@ from django.shortcuts import render
 from django.views.decorators.http import require_POST
 
 from .platforms import TRADING_PLATFORMS, TRADING_PLATFORMS_BY_SLUG
+from .models import CommunityHubSettings, MemberTestimonial
 
 
 logger = logging.getLogger(__name__)
@@ -48,7 +49,12 @@ def index(request):
     """
     A View to return index page
     """
-    return render(request, 'home/index.html')
+    community_settings = CommunityHubSettings.objects.filter(is_published=True).first()
+    testimonials = MemberTestimonial.objects.filter(is_published=True)
+    return render(request, 'home/index.html', {
+        'community_settings': community_settings,
+        'member_testimonials': testimonials,
+    })
 
 
 def about_us(request):
