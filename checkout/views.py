@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, reverse, get_object_or_404, HttpResponse
 from django.views.decorators.http import require_POST
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.conf import settings
 from django.utils import timezone
 from django.core.mail import send_mail
@@ -239,6 +240,7 @@ def process_checkout(request, bag, payment_method_id, customer_id):
     return True
 
 
+@login_required
 def checkout(request):
     """
     Handles the checkout process for purchasing subscription plans.
