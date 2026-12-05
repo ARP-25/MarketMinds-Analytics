@@ -65,6 +65,17 @@ class ChatAssistantTests(SimpleTestCase):
             content_type='application/json',
         )
 
+    def response_events(self, response):
+        body = ''.join(
+            chunk.decode('utf-8') if isinstance(chunk, bytes) else chunk
+            for chunk in response.streaming_content
+        )
+        return [
+            json.loads(event.removeprefix('data: ').strip())
+            for event in body.split('\n\n')
+            if event.startswith('data: ')
+        ]
+
     def test_chat_endpoint_only_accepts_post(self):
         response = self.client.get('/api/chat/')
 
@@ -98,23 +109,37 @@ class ChatAssistantTests(SimpleTestCase):
 
     @patch.dict('os.environ', {'OPENROUTER_API_KEY': 'test-key'})
     @patch('home.views.requests.post')
-    def test_chat_uses_server_configured_free_router(self, post_request):
+    def test_chat_streams_nvidia_nemotron_response(self, post_request):
         post_request.return_value = Mock(
             ok=True,
-            json=Mock(return_value={
-                'choices': [{'message': {'content': 'A trendline connects price swings.'}}],
-            }),
+            status_code=200,
+            iter_lines=Mock(return_value=[
+                b'data: {"choices":[{"delta":{"content":"A trendline "}}]}',
+                b'data: {"choices":[{"delta":{"content":"connects price swings."}}]}',
+                b'data: [DONE]',
+            ]),
+            close=Mock(),
         )
 
         response = self.post_messages([{'role': 'user', 'content': 'What is a trendline?'}])
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {'reply': 'A trendline connects price swings.'})
+        self.assertTrue(response.streaming)
+        self.assertEqual(response['Content-Type'], 'text/event-stream; charset=utf-8')
+        events = self.response_events(response)
+        self.assertEqual(events, [
+            {'type': 'delta', 'text': 'A trendline '},
+            {'type': 'delta', 'text': 'connects price swings.'},
+            {'type': 'done'},
+        ])
         request_payload = post_request.call_args.kwargs['json']
-        self.assertEqual(request_payload['model'], 'openrouter/free')
+        self.assertEqual(request_payload['model'], 'nvidia/nemotron-3.5-super-vl:free')
+        self.assertTrue(request_payload['stream'])
         self.assertEqual(request_payload['messages'][-1]['content'], 'What is a trendline?')
         self.assertEqual(request_payload['messages'][0]['role'], 'system')
         self.assertEqual(post_request.call_args.kwargs['headers']['Authorization'], 'Bearer test-key')
+        self.assertTrue(post_request.call_args.kwargs['stream'])
+        post_request.return_value.close.assert_called_once()
 
     @patch.dict('os.environ', {}, clear=True)
     @patch('home.views.requests.post')
@@ -135,13 +160,20 @@ class ChatAssistantTests(SimpleTestCase):
 
     @patch.dict('os.environ', {'OPENROUTER_API_KEY': 'test-key'})
     @patch('home.views.requests.post')
-    def test_chat_handles_malformed_provider_choice(self, post_request):
+    def test_chat_reports_malformed_stream_without_empty_success(self, post_request):
         post_request.return_value = Mock(
             ok=True,
-            json=Mock(return_value={'choices': [None]}),
+            status_code=200,
+            iter_lines=Mock(return_value=[
+                b'data: {"choices":[null]}',
+                b'data: [DONE]',
+            ]),
+            close=Mock(),
         )
 
         response = self.post_messages([{'role': 'user', 'content': 'What is leverage?'}])
 
-        self.assertEqual(response.status_code, 502)
-        self.assertIn('error', response.json())
+        self.assertEqual(response.status_code, 200)
+        events = self.response_events(response)
+        self.assertEqual(events[0]['type'], 'error')
+        self.assertIn('empty response', events[0]['message'])

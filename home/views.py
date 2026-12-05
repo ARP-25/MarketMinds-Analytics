@@ -3,8 +3,8 @@ import logging
 import os
 
 import requests
+from django.http import Http404, JsonResponse, StreamingHttpResponse
 from django.shortcuts import render
-from django.http import Http404, JsonResponse
 from django.views.decorators.http import require_POST
 
 from .platforms import TRADING_PLATFORMS, TRADING_PLATFORMS_BY_SLUG
@@ -22,7 +22,10 @@ CHAT_SYSTEM_PROMPT = (
     "include Forex and crypto education, a trading community, educational "
     "market insights, crypto research, and learning about peer-to-peer crypto. "
     "It was founded and is led by Kennedy Kioko. Help learners understand these "
-    "topics. Think through the request carefully before answering, but never "
+    "topics. Give the direct answer first, then organize longer answers with "
+    "short headings, bullets, numbered steps, and brief examples where useful. "
+    "Keep paragraphs short and avoid dense walls of text. Think through the "
+    "request carefully before answering, but never "
     "reveal private chain-of-thought; give the conclusion and a concise "
     "explanation instead. Use plain language and, when useful, a simple example "
     "or a short, actionable learning exercise. Ask one focused clarifying "
@@ -38,6 +41,7 @@ CHAT_SYSTEM_PROMPT = (
 CHAT_MAX_MESSAGES = 12
 CHAT_MAX_MESSAGE_LENGTH = 2000
 CHAT_MAX_TOTAL_LENGTH = 12000
+CHAT_MODEL = 'nvidia/nemotron-3.5-super-vl:free'
 
 
 def index(request):
@@ -72,6 +76,53 @@ def trading_platform_detail(request, slug):
     if platform is None:
         raise Http404('Trading platform not found.')
     return render(request, 'home/trading_platform_detail.html', {'platform': platform})
+
+
+def _chat_event(event_type, **payload):
+    event = {'type': event_type, **payload}
+    return f'data: {json.dumps(event, ensure_ascii=False)}\n\n'
+
+
+def _stream_chat_response(provider_response):
+    has_content = False
+    completed = False
+
+    try:
+        for raw_line in provider_response.iter_lines(chunk_size=1, decode_unicode=True):
+            line = raw_line.decode('utf-8') if isinstance(raw_line, bytes) else raw_line
+            if not line or line.startswith(':') or not line.startswith('data:'):
+                continue
+
+            data = line[5:].strip()
+            if data == '[DONE]':
+                completed = True
+                break
+
+            try:
+                chunk = json.loads(data)
+            except json.JSONDecodeError:
+                logger.warning("Chat assistant provider returned an invalid stream event.")
+                continue
+
+            choices = chunk.get('choices') if isinstance(chunk, dict) else None
+            first_choice = choices[0] if isinstance(choices, list) and choices else None
+            delta = first_choice.get('delta') if isinstance(first_choice, dict) else None
+            text = delta.get('content') if isinstance(delta, dict) else None
+            if isinstance(text, str) and text:
+                has_content = True
+                yield _chat_event('delta', text=text)
+
+        if not has_content:
+            yield _chat_event('error', message='The assistant returned an empty response. Please try again.')
+        elif not completed:
+            yield _chat_event('error', message='The response was interrupted. Please try again.')
+        else:
+            yield _chat_event('done')
+    except requests.RequestException:
+        logger.exception("Chat assistant provider stream failed.")
+        yield _chat_event('error', message='The assistant could not finish responding. Please try again.')
+    finally:
+        provider_response.close()
 
 
 @require_POST
@@ -146,13 +197,14 @@ def chat_assistant(request):
                 'X-Title': 'THEE FOREX CRYPTO HUB',
             },
             json={
-                'model': 'openrouter/free',
+                'model': CHAT_MODEL,
                 'messages': request_messages,
-                'max_tokens': 600,
+                'max_tokens': 1000,
                 'temperature': 0.3,
-                'stream': False,
+                'stream': True,
             },
-            timeout=(5, 25),
+            timeout=(5, 45),
+            stream=True,
         )
     except requests.RequestException:
         logger.exception("Chat assistant provider request failed.")
@@ -162,32 +214,20 @@ def chat_assistant(request):
         )
 
     if not response.ok:
-        logger.warning("Chat assistant provider returned HTTP %s.", response.status_code)
+        status_code = response.status_code
+        response.close()
+        logger.warning("Chat assistant provider returned HTTP %s.", status_code)
         return JsonResponse(
             {'error': 'The assistant could not respond right now. Please try again shortly.'},
-            status=502,
+            status=429 if status_code == 429 else 502,
         )
 
-    try:
-        response_data = response.json()
-    except ValueError:
-        logger.warning("Chat assistant provider returned invalid JSON.")
-        return JsonResponse(
-            {'error': 'The assistant returned an invalid response. Please try again.'},
-            status=502,
-        )
-
-    choices = response_data.get('choices') if isinstance(response_data, dict) else None
-    first_choice = choices[0] if isinstance(choices, list) and choices else None
-    assistant_message = first_choice.get('message') if isinstance(first_choice, dict) else None
-    reply = assistant_message.get('content') if isinstance(assistant_message, dict) else None
-    if not isinstance(reply, str) or not reply.strip():
-        logger.warning("Chat assistant provider response did not contain a reply.")
-        return JsonResponse(
-            {'error': 'The assistant returned an invalid response. Please try again.'},
-            status=502,
-        )
-
-    return JsonResponse({'reply': reply.strip()})
+    stream_response = StreamingHttpResponse(
+        _stream_chat_response(response),
+        content_type='text/event-stream; charset=utf-8',
+    )
+    stream_response['Cache-Control'] = 'no-cache, no-transform'
+    stream_response['X-Accel-Buffering'] = 'no'
+    return stream_response
 
 

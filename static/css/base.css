@@ -2168,6 +2168,8 @@ li.menu-item {
     --assistant-border: rgba(141, 153, 174, 0.2);
     --assistant-control-bg: #071321;
     --assistant-control-border: rgba(141, 153, 174, 0.35);
+    --assistant-link: #43d5ef;
+    --assistant-code-bg: rgba(4, 12, 22, 0.72);
     animation: assistant-enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     background: var(--assistant-bg);
     border: 1px solid rgba(0, 180, 216, 0.35);
@@ -2193,6 +2195,8 @@ li.menu-item {
     --assistant-border: rgba(42, 63, 84, 0.14);
     --assistant-control-bg: #fff;
     --assistant-control-border: rgba(42, 63, 84, 0.22);
+    --assistant-link: #006f86;
+    --assistant-code-bg: #e7edf3;
     color-scheme: light;
 }
 .assistant-panel[data-theme="dark"] {
@@ -2208,6 +2212,8 @@ li.menu-item {
         --assistant-border: rgba(42, 63, 84, 0.14);
         --assistant-control-bg: #fff;
         --assistant-control-border: rgba(42, 63, 84, 0.22);
+        --assistant-link: #006f86;
+        --assistant-code-bg: #e7edf3;
         color-scheme: light;
     }
 }
@@ -2325,6 +2331,78 @@ li.menu-item {
     background: #00b4d8;
     color: #00111d;
 }
+.assistant-message-content > :first-child {
+    margin-top: 0;
+}
+.assistant-message-content > :last-child {
+    margin-bottom: 0;
+}
+.assistant-message-content p {
+    margin: 0 0 0.65rem;
+}
+.assistant-message-content h3,
+.assistant-message-content h4 {
+    color: inherit;
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0.85rem 0 0.4rem;
+}
+.assistant-message-content h3 {
+    font-size: 1.05rem;
+}
+.assistant-message-content h4 {
+    font-size: 0.98rem;
+}
+.assistant-message-content ul,
+.assistant-message-content ol {
+    margin: 0.35rem 0 0.7rem;
+    padding-left: 1.3rem;
+}
+.assistant-message-content li {
+    margin: 0.2rem 0;
+}
+.assistant-message-content code {
+    background: rgba(141, 153, 174, 0.17);
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    padding: 0.1em 0.3em;
+}
+.assistant-message-content pre {
+    background: var(--assistant-code-bg);
+    border: 1px solid var(--assistant-border);
+    border-radius: 8px;
+    margin: 0.5rem 0 0.7rem;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.7rem;
+}
+.assistant-message-content pre code {
+    background: transparent;
+    border-radius: 0;
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    padding: 0;
+    white-space: pre;
+}
+.assistant-markdown-link {
+    color: var(--assistant-link) !important;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.assistant-stream-cursor {
+    animation: assistant-cursor-blink 900ms steps(2, start) infinite;
+    color: #00b4d8;
+    display: inline-block;
+    font-weight: 800;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+}
+@keyframes assistant-cursor-blink {
+    to { opacity: 0; }
+}
 .assistant-message-error {
     border: 1px solid #d88a17;
     color: #ab5a00;
@@ -2434,7 +2512,8 @@ li.menu-item {
 @media (prefers-reduced-motion: reduce) {
     .assistant-panel,
     .assistant-panel.is-closing,
-    .assistant-thinking span {
+    .assistant-thinking span,
+    .assistant-stream-cursor {
         animation: none;
     }
     .assistant-messages {

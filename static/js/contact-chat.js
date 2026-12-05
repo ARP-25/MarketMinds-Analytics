@@ -39,7 +39,14 @@
     function addMessage(text, sender, optionsForMessage = {}) {
         const message = document.createElement('div');
         message.className = `assistant-message assistant-message-${sender}`;
-        message.textContent = text;
+        const content = document.createElement('div');
+        content.className = 'assistant-message-content';
+        if (sender === 'bot') {
+            renderMarkdown(content, text);
+        } else {
+            content.textContent = text;
+        }
+        message.appendChild(content);
 
         if (optionsForMessage.retry) {
             message.setAttribute('role', 'alert');
@@ -57,6 +64,212 @@
         messageList.appendChild(message);
         messageList.scrollTop = messageList.scrollHeight;
         return message;
+    }
+
+    function appendInlineMarkdown(parent, text) {
+        const pattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|\*\*(.+?)\*\*|__(.+?)__|`([^`\n]+)`|\*([^*\n]+)\*|_([^_\n]+)_/g;
+        let lastIndex = 0;
+
+        for (const match of text.matchAll(pattern)) {
+            parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            if (match[1]) {
+                let url;
+                try {
+                    url = new URL(match[2]);
+                } catch (error) {
+                    url = null;
+                }
+
+                if (url && (url.protocol === 'https:' || url.protocol === 'http:')) {
+                    const link = document.createElement('a');
+                    link.className = 'assistant-markdown-link';
+                    link.href = url.href;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent = match[1];
+                    parent.appendChild(link);
+                } else {
+                    parent.appendChild(document.createTextNode(match[0]));
+                }
+            } else {
+                const elementName = match[3] || match[4]
+                    ? 'strong'
+                    : match[5]
+                        ? 'code'
+                        : 'em';
+                const element = document.createElement(elementName);
+                element.textContent = match[3] || match[4] || match[5] || match[6] || match[7];
+                parent.appendChild(element);
+            }
+            lastIndex = match.index + match[0].length;
+        }
+
+        parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+
+    function renderMarkdown(container, markdown) {
+        container.replaceChildren();
+        const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
+        let paragraph = [];
+        let list = null;
+        let codeLines = null;
+
+        function flushParagraph() {
+            if (!paragraph.length) {
+                return;
+            }
+            const element = document.createElement('p');
+            appendInlineMarkdown(element, paragraph.join(' '));
+            container.appendChild(element);
+            paragraph = [];
+        }
+
+        function flushList() {
+            list = null;
+        }
+
+        function appendCodeBlock() {
+            const pre = document.createElement('pre');
+            const code = document.createElement('code');
+            code.textContent = codeLines.join('\n');
+            pre.appendChild(code);
+            container.appendChild(pre);
+            codeLines = null;
+        }
+
+        for (const line of lines) {
+            if (codeLines !== null) {
+                if (/^```/.test(line)) {
+                    appendCodeBlock();
+                } else {
+                    codeLines.push(line);
+                }
+                continue;
+            }
+
+            if (/^```/.test(line)) {
+                flushParagraph();
+                flushList();
+                codeLines = [];
+                continue;
+            }
+
+            if (!line.trim()) {
+                flushParagraph();
+                flushList();
+                continue;
+            }
+
+            const heading = line.match(/^(#{1,3})\s+(.+)$/);
+            if (heading) {
+                flushParagraph();
+                flushList();
+                const element = document.createElement(heading[1].length === 1 ? 'h3' : 'h4');
+                appendInlineMarkdown(element, heading[2]);
+                container.appendChild(element);
+                continue;
+            }
+
+            const item = line.match(/^\s*(?:[-*]\s+|\d+[.)]\s+)(.+)$/);
+            if (item) {
+                flushParagraph();
+                const listType = /^\s*\d/.test(line) ? 'ol' : 'ul';
+                if (!list || list.tagName.toLowerCase() !== listType) {
+                    flushList();
+                    list = document.createElement(listType);
+                    container.appendChild(list);
+                }
+                const listItem = document.createElement('li');
+                appendInlineMarkdown(listItem, item[1]);
+                list.appendChild(listItem);
+                continue;
+            }
+
+            flushList();
+            paragraph.push(line);
+        }
+
+        flushParagraph();
+        flushList();
+        if (codeLines !== null) {
+            appendCodeBlock();
+        }
+    }
+
+    async function readAssistantStream(response, onDelta) {
+        if (!response.body || typeof response.body.getReader !== 'function') {
+            throw new Error('Your browser could not read the assistant response. Please try again.');
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let completed = false;
+        let reply = '';
+
+        function processEvent(eventText) {
+            const data = eventText
+                .split('\n')
+                .filter((line) => line.startsWith('data:'))
+                .map((line) => line.slice(5).trim())
+                .join('\n');
+            if (!data) {
+                return;
+            }
+
+            let event;
+            try {
+                event = JSON.parse(data);
+            } catch (error) {
+                throw new Error('The assistant sent an unreadable response. Please try again.');
+            }
+
+            if (!event || typeof event !== 'object') {
+                throw new Error('The assistant sent an unreadable response. Please try again.');
+            }
+
+            if (event.type === 'delta' && typeof event.text === 'string') {
+                reply += event.text;
+                onDelta(reply);
+            } else if (event.type === 'error') {
+                throw new Error(typeof event.message === 'string'
+                    ? event.message
+                    : 'The assistant could not finish responding. Please try again.');
+            } else if (event.type === 'done') {
+                completed = true;
+            }
+        }
+
+        try {
+            while (true) {
+                const { done, value } = await reader.read();
+                if (value) {
+                    buffer += decoder.decode(value, { stream: !done });
+                }
+                buffer = buffer.replace(/\r\n/g, '\n');
+
+                let boundary = buffer.indexOf('\n\n');
+                while (boundary !== -1) {
+                    processEvent(buffer.slice(0, boundary));
+                    buffer = buffer.slice(boundary + 2);
+                    boundary = buffer.indexOf('\n\n');
+                }
+
+                if (done) {
+                    if (buffer.trim()) {
+                        processEvent(buffer);
+                    }
+                    break;
+                }
+            }
+        } finally {
+            reader.releaseLock();
+        }
+
+        if (!completed || !reply.trim()) {
+            throw new Error('The response ended before the assistant finished. Please try again.');
+        }
+        return reply.trim();
     }
 
     function setTheme(theme) {
@@ -162,7 +375,9 @@
         messageList.setAttribute('aria-busy', 'true');
         setInputState();
         const controller = new AbortController();
-        const timeoutId = window.setTimeout(() => controller.abort(), 35000);
+        const timeoutId = window.setTimeout(() => controller.abort(), 60000);
+        let responseMessage = null;
+        let responseContent = null;
 
         try {
             if (!csrfInput) {
@@ -180,14 +395,13 @@
                 signal: controller.signal,
             });
 
-            let result;
-            try {
-                result = await response.json();
-            } catch (error) {
-                result = null;
-            }
-
-            if (!response.ok || !result || typeof result.reply !== 'string' || !result.reply.trim()) {
+            if (!response.ok) {
+                let result = null;
+                try {
+                    result = await response.json();
+                } catch (error) {
+                    result = null;
+                }
                 const errorMessage = response.status === 429
                     ? 'The assistant is receiving a lot of requests. Please wait a moment and try again.'
                     : result && typeof result.error === 'string'
@@ -196,11 +410,31 @@
                 throw new Error(errorMessage);
             }
 
-            pendingMessage.remove();
-            addMessage(result.reply.trim(), 'bot');
-            conversation = [...requestMessages, { role: 'assistant', content: result.reply.trim() }].slice(-12);
+            const reply = await readAssistantStream(response, (text) => {
+                if (!responseMessage) {
+                    pendingMessage.remove();
+                    responseMessage = document.createElement('div');
+                    responseMessage.className = 'assistant-message assistant-message-bot assistant-message-streaming';
+                    responseContent = document.createElement('div');
+                    responseContent.className = 'assistant-message-content';
+                    const cursor = document.createElement('span');
+                    cursor.className = 'assistant-stream-cursor';
+                    cursor.setAttribute('aria-hidden', 'true');
+                    cursor.textContent = '▋';
+                    responseMessage.append(responseContent, cursor);
+                    messageList.appendChild(responseMessage);
+                }
+                renderMarkdown(responseContent, text);
+                messageList.scrollTop = messageList.scrollHeight;
+            });
+            responseMessage.classList.remove('assistant-message-streaming');
+            responseMessage.querySelector('.assistant-stream-cursor').remove();
+            conversation = [...requestMessages, { role: 'assistant', content: reply }].slice(-12);
         } catch (error) {
             pendingMessage.remove();
+            if (responseMessage) {
+                responseMessage.remove();
+            }
             const message = error.name === 'AbortError'
                 ? 'That took too long. Check your connection and try again.'
                 : error.message || 'The assistant could not respond right now. Please try again.';
