@@ -53,7 +53,7 @@ def add_to_bag(request):
             messages.success(request, f"{subscription_plan} Subscription has been added to your Cart!") 
         else:
             messages.info(request, f"{subscription_plan} Subscription has been already added to your Cart!") 
-        return redirect('get_started')
+        return redirect('membership')
 
 
 
