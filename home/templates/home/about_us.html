@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block extra_title %}| About Us{% endblock %}
+
+{% block content %}
+<main class="legal-page about-page">
+  <div class="container">
+    <p class="academy-eyebrow">ABOUT THE HUB</p>
+    <h1>Learn the markets with a plan.</h1>
+    <p class="legal-intro">THEE FOREX CRYPTO HUB is a Forex and cryptocurrency education community founded in 2022 by Kennedy Kioko. We help learners build market knowledge, practice deliberately, and make informed decisions for themselves.</p>
+
+    <div class="legal-content">
+      <section>
+        <h2>Our purpose</h2>
+        <p>Trading education should build understanding, not sell shortcuts. Our learning resources focus on market foundations, technical and fundamental analysis, trading psychology, planning, backtesting, demo practice, and risk awareness.</p>
+      </section>
+
+      <section>
+        <h2>How we teach</h2>
+        <p>We encourage learners to study concepts, test their ideas, keep a written process, and understand the risks before considering live trading. Our courses and market discussions are educational; they do not promise results or tell anyone what to buy or sell.</p>
+      </section>
+
+      <section>
+        <h2>Market Logics</h2>
+        <p>Market Logics is the learning framework taught by the Hub. It brings trendlines, imbalance (including fair value gaps), and liquidity into a structured way to study price action and plan scenarios. It is an educational framework, not a guarantee of performance.</p>
+      </section>
+
+      <section>
+        <h2>Founded by Kennedy Kioko</h2>
+        <p>Founded in 2022, the Hub is led by Kennedy Kioko. The community brings together Forex and crypto education, learning programs, and resources intended to support independent study and disciplined practice.</p>
+      </section>
+
+      <section>
+        <h2>Learn more</h2>
+        <p>Explore the <a href="{% url 'home' %}#academy">academy</a> and <a href="{% url 'home' %}#programs">learning programs</a>, or <a href="mailto:theeforexcryptohub@gmail.com">contact the Hub</a> with questions.</p>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}

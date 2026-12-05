@@ -63,7 +63,7 @@
         </a>
       </div>
   
-      <nav class="main-nav col-6">
+      <nav class="main-nav col-6 col-lg-7" aria-label="Main navigation">
         <div class="d-flex align-items-center justify-content-center">
           <a href="{% url 'home' %}#academy" class="nav-link nav-element" aria-label="Trading Academy">
             <p class="nav-p">Academy</p>
@@ -74,13 +74,16 @@
           <a href="{% url 'home' %}#programs" class="nav-link nav-element" aria-label="Programs and services">
             <p class="nav-p">Programs</p>
           </a>
+          <a href="{% url 'trading_platforms' %}" class="nav-link nav-element" aria-label="Trading Platforms">
+            <p class="nav-p">Trading Platforms</p>
+          </a>
           <a href="{% url 'get_started' %}" class="nav-link nav-element" aria-label="Get Started">
             <p class="nav-p">Join the Hub</p>
           </a>
         </div>
       </nav>
   
-      <div class="col-6 col-lg-3 d-flex align-items-center justify-content-end">
+      <div class="col-6 col-lg-2 d-flex align-items-center justify-content-end">
         <button class="hamburger mr-sm-3" aria-label="Menu">
           <span class="bar"></span>
         </button>
@@ -183,6 +186,9 @@
     </a>
     <a href="{% url 'home' %}#programs" class="nav-link nav-element">
       <p class="nav-p">Programs</p>
+    </a>
+    <a href="{% url 'trading_platforms' %}" class="nav-link nav-element">
+      <p class="nav-p">Trading Platforms</p>
     </a>
     <a href="{% url 'get_started' %}" class="nav-link nav-element">
       <p class="nav-p">Join the Hub</p>
@@ -298,7 +304,7 @@
           <div class="text-secondary-custom">
             FAQ<i class="fa-solid fa-comment pl-2"></i>
           </div> 
-          <div class="faq-container">
+          <div class="faq-container" id="faq">
               <div class="faq-question d-flex justify-content-between ">What is THEE FOREX CRYPTO HUB?<i class="fa-solid fa-angle-down pl-2"></i></div>
               <div class="faq-answer text-secondary-custom mb-3" style="display:none;">THEE FOREX CRYPTO HUB is a trading education community with structured Forex and crypto learning programs.</div>
               <div class="faq-question d-flex justify-content-between  mt-2">Is this financial advice?<i class="fa-solid fa-angle-down pl-2"></i></div>
@@ -311,6 +317,18 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; {% now "Y" %} THEE FOREX CRYPTO HUB. All rights reserved.</p>
+      <nav class="footer-bottom-links" aria-label="Footer links">
+        <a href="{% url 'about_us' %}">About Us</a>
+        <a href="{% url 'terms_of_service' %}">Terms of Service</a>
+        <a href="{% url 'privacy_notice' %}">Privacy Notice</a>
+        <a href="{% url 'risk_disclaimer' %}">Risk Disclaimer</a>
+        <a href="{% url 'home' %}#faq">FAQ</a>
+        <a href="mailto:theeforexcryptohub@gmail.com">Email Us</a>
+        <a href="https://wa.me/254742117222?text=Hi%2C%20I%27d%20like%20to%20contact%20THEE%20FOREX%20CRYPTO%20HUB." target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
     </div>
 
   </footer>

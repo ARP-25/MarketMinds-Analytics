@@ -88,6 +88,11 @@ Note: Admin Credentials to test full functionality are available on request.
     ![titleimage](https://res.cloudinary.com/dbui0ebjv/image/upload/v1711296236/profile_info_3_orjbjo.png)  
     ![titleimage](https://res.cloudinary.com/dbui0ebjv/image/upload/v1711296236/profile_info_2_iir0v7.png)  
 
+-   **F 9.0 - Trading Platforms**
+    -   **F 9.1** - Directory of MetaTrader 4, MetaTrader 5, TradingView, and cTrader
+    -   **F 9.2** - Official vendor download links and a setup guide for each platform
+    -   Platform notes explain broker compatibility and encourage demo or simulated practice.
+
 
 -   **F X.X - Planned Features**
     -   Additional Platform Metrics
@@ -156,6 +161,7 @@ Note: Admin Credentials to test full functionality are available on request.
 | F 6.1      | Trade Insight CRUD                                   |              |              |              |              | ✔            |              |              |              |
 | F 7.1      | Financial Metrics Data Charts Diagrams               |              |              |              |              |              |              |              | ✔            |
 | F 8.1-8.2  | User Profile Information and Subscription Terminal   |              |              | ✔            |              |              | ✔            |              |              |
+| F 9.1-9.2  | Trading platform directory, official downloads, setup guides |      |              |              |              |              |              |              |              |
 
 Legend:
 ✔ - This feature supports the corresponding user story.

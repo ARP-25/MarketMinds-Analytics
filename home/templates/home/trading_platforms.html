@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block extra_title %}| Trading Platforms{% endblock %}
+
+{% block content %}
+<main class="platforms-page">
+  <section class="platforms-intro">
+    <div class="container">
+      <p class="academy-eyebrow">TOOLS FOR LEARNING AND ANALYSIS</p>
+      <h1>Trading Platforms</h1>
+      <p>Compare popular charting and trading applications, follow a clear setup guide, and use official vendor download pages.</p>
+      <div class="platforms-notice">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <p>Platforms are software, not brokers. Account access, fees, products, and availability depend on the independent broker and your location. Start with a demo or simulated account; this page is not a recommendation to trade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="platform-directory" aria-label="Available platforms">
+    <div class="container">
+      <div class="platform-grid">
+        {% for platform in platforms %}
+        <article class="platform-card">
+          <div class="platform-card-icon"><i class="fa-solid {{ platform.icon }}" aria-hidden="true"></i></div>
+          <p class="platform-maker">{{ platform.maker }}</p>
+          <h2>{{ platform.name }}</h2>
+          <p class="platform-summary">{{ platform.summary }}</p>
+          <p class="platform-best-for"><strong>Useful for:</strong> {{ platform.best_for }}</p>
+          <ul class="platform-device-list" aria-label="Supported devices">
+            {% for device in platform.devices %}
+            <li>{{ device }}</li>
+            {% endfor %}
+          </ul>
+          <div class="platform-card-actions">
+            <a class="platform-button platform-button-primary"
+              href="{% url 'trading_platform_detail' slug=platform.slug %}">Learn setup</a>
+            <a class="platform-button platform-button-secondary" href="{{ platform.download_url }}"
+              target="_blank" rel="noopener noreferrer">Official download</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -3,6 +3,59 @@ from unittest.mock import Mock, patch
 
 from django.test import RequestFactory, SimpleTestCase
 
+from .platforms import TRADING_PLATFORMS
+
+
+class TradingPlatformPageTests(SimpleTestCase):
+    def test_platform_directory_lists_all_platforms_and_setup_links(self):
+        response = self.client.get('/trading-platforms/')
+
+        self.assertEqual(response.status_code, 200)
+        for platform in TRADING_PLATFORMS:
+            with self.subTest(platform=platform['slug']):
+                self.assertContains(response, platform['name'])
+                self.assertContains(response, f'/trading-platforms/{platform["slug"]}/')
+                self.assertContains(response, platform['download_url'])
+
+    def test_each_platform_setup_page_loads(self):
+        for platform in TRADING_PLATFORMS:
+            with self.subTest(platform=platform['slug']):
+                response = self.client.get(f'/trading-platforms/{platform["slug"]}/')
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, f'Set up {platform["name"]}')
+                self.assertContains(response, platform['setup_steps'][0])
+                self.assertContains(response, platform['guide_url'])
+
+    def test_unknown_platform_returns_404(self):
+        response = self.client.get('/trading-platforms/not-a-platform/')
+
+        self.assertEqual(response.status_code, 404)
+
+
+class TermsOfServicePageTests(SimpleTestCase):
+    def test_terms_page_loads_and_includes_education_and_risk_terms(self):
+        response = self.client.get('/terms/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Terms of Service')
+        self.assertContains(response, 'Trading risk')
+        self.assertContains(response, 'About Us')
+        self.assertContains(response, 'Risk Disclaimer')
+
+    def test_about_privacy_and_risk_pages_load(self):
+        pages = (
+            ('/about/', 'Learn the markets with a plan.'),
+            ('/privacy/', 'Privacy Notice'),
+            ('/risk-disclaimer/', 'Trading Risk Disclaimer'),
+        )
+        for path, heading in pages:
+            with self.subTest(path=path):
+                response = self.client.get(path)
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, heading)
+
 
 class ChatAssistantTests(SimpleTestCase):
     def post_messages(self, messages):

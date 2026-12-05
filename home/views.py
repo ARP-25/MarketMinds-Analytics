@@ -4,8 +4,10 @@ import os
 
 import requests
 from django.shortcuts import render
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.views.decorators.http import require_POST
+
+from .platforms import TRADING_PLATFORMS, TRADING_PLATFORMS_BY_SLUG
 
 
 logger = logging.getLogger(__name__)
@@ -43,6 +45,33 @@ def index(request):
     A View to return index page
     """
     return render(request, 'home/index.html')
+
+
+def about_us(request):
+    return render(request, 'home/about_us.html')
+
+
+def privacy_notice(request):
+    return render(request, 'home/privacy_notice.html')
+
+
+def risk_disclaimer(request):
+    return render(request, 'home/risk_disclaimer.html')
+
+
+def terms_of_service(request):
+    return render(request, 'home/terms_of_service.html')
+
+
+def trading_platforms(request):
+    return render(request, 'home/trading_platforms.html', {'platforms': TRADING_PLATFORMS})
+
+
+def trading_platform_detail(request, slug):
+    platform = TRADING_PLATFORMS_BY_SLUG.get(slug)
+    if platform is None:
+        raise Http404('Trading platform not found.')
+    return render(request, 'home/trading_platform_detail.html', {'platform': platform})
 
 
 @require_POST

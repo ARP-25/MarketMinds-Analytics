@@ -122,6 +122,10 @@ body {
 .nav-link {
     padding: 1rem;
 }
+.main-nav .nav-link {
+    padding: 0.7rem 0.35rem;
+    white-space: nowrap;
+}
 
 a {
     color: whitesmoke!important;
@@ -848,6 +852,322 @@ a.button-62:hover {
 /* Footer */
 .footer-container {
     margin-top:5vh;
+}
+.footer-bottom {
+    align-items: center;
+    border-top: 1px solid rgba(141, 153, 174, 0.3);
+    color: #aeb9c8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    justify-content: space-between;
+    margin: 0 30px;
+    padding: 20px 15px 26px;
+}
+.footer-copyright {
+    font-size: 0.82rem;
+    margin: 0;
+}
+.footer-bottom-links {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+.footer-bottom-links a {
+    color: #c1cad6;
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.footer-bottom-links a:hover,
+.footer-bottom-links a:focus-visible {
+    color: #00b4d8;
+    text-decoration: underline;
+}
+.legal-page {
+    color: #e6edf5;
+    min-height: 60vh;
+    padding: 72px 0 96px;
+}
+.legal-page .container {
+    max-width: 900px;
+}
+.legal-page h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 800;
+    margin: 8px 0 16px;
+}
+.legal-intro,
+.legal-content p {
+    color: #c1cad6;
+    line-height: 1.75;
+}
+.legal-intro {
+    font-size: 1.05rem;
+    margin-bottom: 38px;
+    max-width: 760px;
+}
+.legal-content section {
+    border-top: 1px solid rgba(141, 153, 174, 0.25);
+    padding: 24px 0 10px;
+}
+.legal-content h2 {
+    color: #00b4d8;
+    font-size: 1.2rem;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+.legal-content a {
+    color: #43d5ef;
+    text-decoration: underline;
+}
+.legal-contact {
+    color: #c1cad6;
+    line-height: 1.7;
+    margin-top: 32px;
+}
+.legal-contact a {
+    color: #43d5ef;
+    text-decoration: underline;
+}
+#about,
+#risk-notice,
+#faq {
+    scroll-margin-top: 100px;
+}
+.platforms-intro {
+    padding: 136px 0 38px;
+}
+.platforms-intro h1,
+.platform-detail-header h1 {
+    color: #fff;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+}
+.platforms-intro > .container > p:not(.academy-eyebrow) {
+    color: #c1cad6;
+    font-size: 1.08rem;
+    line-height: 1.7;
+    max-width: 760px;
+}
+.platforms-notice,
+.platform-safety-note {
+    align-items: flex-start;
+    background: rgba(0, 180, 216, 0.08);
+    border: 1px solid rgba(0, 180, 216, 0.25);
+    border-left: 4px solid #00b4d8;
+    border-radius: 10px;
+    color: #c1cad6;
+    display: flex;
+    gap: 12px;
+    line-height: 1.65;
+    margin-top: 24px;
+    max-width: 900px;
+    padding: 16px 18px;
+}
+.platforms-notice i,
+.platform-safety-note i {
+    color: #00b4d8;
+    margin-top: 4px;
+}
+.platforms-notice p,
+.platform-safety-note p {
+    margin: 0;
+}
+.platform-directory {
+    padding: 10px 0 96px;
+}
+.platform-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.platform-card {
+    background: linear-gradient(145deg, #0d1b2a, #081421);
+    border: 1px solid rgba(141, 153, 174, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.platform-card:hover {
+    border-color: rgba(0, 180, 216, 0.55);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+    transform: translateY(-3px);
+}
+.platform-card-icon {
+    align-items: center;
+    background: rgba(0, 180, 216, 0.12);
+    border-radius: 13px;
+    color: #00b4d8;
+    display: flex;
+    font-size: 1.35rem;
+    height: 48px;
+    justify-content: center;
+    margin-bottom: 16px;
+    width: 48px;
+}
+.platform-maker {
+    color: #8d99ae;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+.platform-card h2 {
+    color: #fff;
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+.platform-summary,
+.platform-best-for {
+    color: #c1cad6;
+    line-height: 1.6;
+}
+.platform-best-for {
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+.platform-device-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+}
+.platform-device-list li {
+    background: rgba(141, 153, 174, 0.12);
+    border: 1px solid rgba(141, 153, 174, 0.18);
+    border-radius: 999px;
+    color: #c1cad6;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    padding: 5px 9px;
+}
+.platform-card-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+.platform-button {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0.9rem;
+    font-weight: 750;
+    justify-content: center;
+    line-height: 1.3;
+    padding: 11px 15px;
+    text-align: center;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.platform-button:hover,
+.platform-button:focus-visible {
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+.platform-button-primary {
+    background: #00b4d8;
+    color: #00111d !important;
+}
+.platform-button-primary:hover,
+.platform-button-primary:focus-visible {
+    background: #43d5ef;
+    color: #00111d !important;
+}
+.platform-button-secondary {
+    background: transparent;
+    border-color: rgba(0, 180, 216, 0.45);
+    color: #dce8f4 !important;
+}
+.platform-button-secondary:hover,
+.platform-button-secondary:focus-visible {
+    background: rgba(0, 180, 216, 0.1);
+    border-color: #00b4d8;
+    color: #fff !important;
+}
+.platform-detail-page {
+    color: #e6edf5;
+    min-height: 65vh;
+    padding: 132px 0 96px;
+}
+.platform-back-link {
+    color: #43d5ef !important;
+    display: inline-block;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+.platform-detail-header {
+    border-bottom: 1px solid rgba(141, 153, 174, 0.25);
+    padding-bottom: 34px;
+}
+.platform-detail-summary {
+    color: #c1cad6;
+    font-size: 1.08rem;
+    line-height: 1.7;
+    max-width: 780px;
+}
+.platform-setup {
+    margin: 48px 0 34px;
+    max-width: 860px;
+}
+.platform-setup h2 {
+    color: #fff;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 800;
+    margin: 5px 0 26px;
+}
+.platform-setup ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.platform-setup li {
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(141, 153, 174, 0.18);
+    color: #c1cad6;
+    display: flex;
+    gap: 15px;
+    line-height: 1.7;
+    padding: 18px 0;
+}
+.platform-setup li > span {
+    align-items: center;
+    background: rgba(0, 180, 216, 0.13);
+    border-radius: 50%;
+    color: #00b4d8;
+    display: flex;
+    flex: 0 0 34px;
+    font-weight: 800;
+    height: 34px;
+    justify-content: center;
+}
+.platform-setup li p {
+    margin: 3px 0 0;
+}
+.platform-safety-note {
+    margin-top: 32px;
+}
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+    .main-nav .nav-link {
+        padding-left: 0.2rem;
+        padding-right: 0.2rem;
+    }
+}
+@media screen and (max-width: 767px) {
+    .platform-grid {
+        grid-template-columns: 1fr;
+    }
 }
 .text-highlight {
     color: #00b4d8;
@@ -1706,6 +2026,37 @@ li.menu-item {
     margin-bottom: 0;
 }
 @media screen and (max-width: 575px) {
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        margin: 0 12px;
+        padding: 18px 4px 24px;
+    }
+    .footer-bottom-links {
+        gap: 12px 16px;
+    }
+    .legal-page {
+        padding: 52px 0 72px;
+    }
+    .platforms-intro {
+        padding: 112px 0 28px;
+    }
+    .platform-directory {
+        padding-bottom: 64px;
+    }
+    .platform-card {
+        padding: 20px;
+    }
+    .platform-detail-page {
+        padding: 108px 0 68px;
+    }
+    .platform-card-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .platform-button {
+        width: 100%;
+    }
     .brand-line-main {
         font-size: 1rem;
     }
