@@ -279,7 +279,7 @@
             delete panel.dataset.theme;
         }
 
-        const activeTheme = theme || (
+        const activeTheme = theme || document.documentElement.dataset.theme || (
             window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         );
         const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
@@ -501,6 +501,11 @@
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
         if (!panel.dataset.theme) {
             setTheme(null);
+        }
+    });
+    window.addEventListener('site-theme-change', (event) => {
+        if (!panel.dataset.theme && event.detail && event.detail.theme) {
+            setTheme(event.detail.theme);
         }
     });
     form.addEventListener('submit', (event) => {

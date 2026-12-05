@@ -93,6 +93,9 @@ Note: Admin Credentials to test full functionality are available on request.
     -   **F 9.2** - Official vendor download links and a setup guide for each platform
     -   Platform notes explain broker compatibility and encourage demo or simulated practice.
 
+-   **F 10.0 - Site Appearance and Motion**
+    -   System-aware dark and light themes with a saved manual preference
+    -   Smooth scrolling, a reading progress indicator, and reduced-motion support
 
 -   **F X.X - Planned Features**
     -   Additional Platform Metrics
@@ -283,13 +286,8 @@ The use of Django signals and Stripe webhooks ensures real-time data integrity a
     -  For Styling the Bootstrap 4.6.2 library was imported. Additionaly you will find some custom CSS in the project level static folder, app level static folder and occasionally inline styling to fit in some custom needs.
 
 -   ### Colour Scheme
-    -  The color Scheme is adjusted to mainly provide good contrast and readability but still offers an appealing design and fit the theme of Trading.
-    -  As "theme-color" I chose #00b4d8 which is a modern and eye catching blue. I used this to style THEE FOREX CRYPTO HUB branding, buttons and various other elements.
-    -  For background's and menu element's I decided to utilizie a color panel consisting of #0d1b2a, #1b263b, #415a77 and , #1b4965. These color in conjunction provide good contrast and complement each other.
-    -  For seperation lines I chose a signaling color #FCA311.
-    -  Font Color is adjusted through the game to give good contrast to specific background-color.
-        -   Color Palette
-        ![ColorPalette](https://res.cloudinary.com/dbui0ebjv/image/upload/v1705672444/color_palette_xct6l3.png)
+    -  The site uses a charcoal-and-sage dark palette and a warm, neutral light palette, with contrast-focused text and controls.
+    -  The initial appearance follows the visitor's system preference. The header control cycles through system, light, and dark modes, and saves manual choices in the browser.
 
 -   ### Typography
     -   Google Fonts was utilized to import fonts into styles.css. Lato was chosen for the majority of the content due to its excellent readability. Rubik Mono One was selected for specific titles and various elements to make them stand out and distinguish them from the rest of the content.

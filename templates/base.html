@@ -12,10 +12,34 @@
     content="THEE FOREX CRYPTO HUB offers practical Forex and crypto education, a structured trading course, and a community focused on disciplined learning.">
   <meta name="keywords"
     content="THEE FOREX CRYPTO HUB, Forex course, crypto education, trading education, technical analysis, risk management">
+  <meta name="theme-color" content="#151613">
   {% endblock %}
 
   {% block extra_meta %}
   {% endblock %}
+
+  <script>
+    (function () {
+      var preference = 'system';
+      try {
+        var savedPreference = localStorage.getItem('siteTheme');
+        if (savedPreference === 'light' || savedPreference === 'dark') {
+          preference = savedPreference;
+        }
+      } catch (error) {
+        // The system theme remains available when browser storage is disabled.
+      }
+      var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.themePreference = preference;
+      document.documentElement.dataset.theme = preference === 'system'
+        ? (systemPrefersDark ? 'dark' : 'light')
+        : preference;
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#151613' : '#f7f6f1';
+      }
+    })();
+  </script>
 
   {% block corecss %}
   <!-- Bootstrap  -->
@@ -53,47 +77,41 @@
 </head>
 
 <body>
+  <div class="site-scroll-progress" id="siteScrollProgress" aria-hidden="true"></div>
   <!-- Header -->
-  <header class="container-fluid py-1 px-lg-5 sticky">
-    <div class="row">
-      <div class="offset col-6 offset-lg-0 col-lg-3 d-flex align-items-center justify-content-start">
-        <a href="{% url 'home' %}" class="brand-lockup" aria-label="THEE FOREX CRYPTO HUB home">
-          <span class="brand-line-main">THEE FOREX</span>
-          <span class="brand-line-sub">CRYPTO HUB</span>
-        </a>
-      </div>
-  
-      <nav class="main-nav col-6 col-lg-7" aria-label="Main navigation">
-        <div class="d-flex align-items-center justify-content-center">
-          <a href="{% url 'home' %}#academy" class="nav-link nav-element" aria-label="Trading Academy">
-            <p class="nav-p">Academy</p>
-          </a>
-          <a href="{% url 'home' %}#market-logics" class="nav-link nav-element" aria-label="Market Logics strategy">
-            <p class="nav-p">Market Logics</p>
-          </a>
-          <a href="{% url 'home' %}#programs" class="nav-link nav-element" aria-label="Programs and services">
-            <p class="nav-p">Programs</p>
-          </a>
-          <a href="{% url 'trading_platforms' %}" class="nav-link nav-element" aria-label="Trading Platforms">
-            <p class="nav-p">Trading Platforms</p>
-          </a>
-          <a href="{% url 'get_started' %}" class="nav-link nav-element" aria-label="Get Started">
-            <p class="nav-p">Join the Hub</p>
-          </a>
+  <header class="site-header sticky">
+    <div class="site-header-inner">
+      <a href="{% url 'home' %}" class="brand-lockup" aria-label="THEE FOREX CRYPTO HUB home">
+        <span class="brand-line-main">THEE FOREX</span>
+        <span class="brand-line-sub">CRYPTO HUB</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <div class="site-header-nav-links">
+          <a href="{% url 'home' %}#academy" class="nav-link site-header-link" aria-label="Trading Academy">Academy</a>
+          <a href="{% url 'home' %}#market-logics" class="nav-link site-header-link" aria-label="Market Logics strategy">Market Logics</a>
+          <a href="{% url 'home' %}#programs" class="nav-link site-header-link" aria-label="Programs and services">Programs</a>
+          <a href="{% url 'trading_platforms' %}" class="nav-link site-header-link" aria-label="Trading Platforms">Trading Platforms</a>
+          <a href="{% url 'get_started' %}" class="nav-link site-header-link nav-link-cta" aria-label="Get Started">Join the Hub</a>
         </div>
       </nav>
-  
-      <div class="col-6 col-lg-2 d-flex align-items-center justify-content-end">
-        <button class="hamburger mr-sm-3" aria-label="Menu">
+
+      <div class="site-header-actions">
+        <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="mobileNavigation">
           <span class="bar"></span>
         </button>
+
+        <button class="theme-toggle" id="siteThemeToggle" type="button" aria-label="Appearance: System"
+          title="Appearance: System">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
   
-        <a href="#" class="inherit-color nav-element mr-sm-3 pr-lg-3 p-2 p-l-3" id="dropdownMenu"
-          aria-label="Profile Dropdown Menu">
-          <p class="nav-p nav-fa mb-0"><i class="far fa-user"></i></p>
-        </a>
-  
-        <div class="dropdown-content bg-color-secondary" id="myDropdown">
+        <div class="site-header-dropdown">
+          <a href="#" class="site-header-icon inherit-color" id="dropdownMenu" aria-label="Profile menu">
+            <i class="far fa-user" aria-hidden="true"></i>
+          </a>
+          <div class="dropdown-content bg-color-secondary" id="myDropdown">
           {% if not user.is_authenticated %}
           <a class="d-block element p-1 m-1" href="{% url 'account_login' %}" aria-label="Login">Login</a>
           <a class="d-block element p-1 m-1" href="{% url 'account_signup' %}" aria-label="Register">Register</a>
@@ -104,18 +122,18 @@
           <a class="d-block element p-1 m-1" href="{% url 'AdminAccessSubscription' %}" aria-label="Admin Access">Admin Access</a>
           {% endif %}
           {% endif %}
+          </div>
         </div>
         
-        <a href="{% url 'bag' %}" class="inherit-color nav-element pr-lg-2 p-2 p-l-3" id="dropdownBag" aria-label="Shopping Bag">
-          <p class="nav-p nav-fa mb-0" style="position: relative;">
-            <i class="fas fa-shopping-bag"></i>
+        <div class="site-header-dropdown">
+          <a href="{% url 'bag' %}" class="site-header-icon inherit-color" id="dropdownBag" aria-label="Shopping bag">
+            <i class="fas fa-shopping-bag" aria-hidden="true"></i>
             {% if bag_items|length > 0 %}
             <span class="badge">{{ bag_items|length }}</span>
             {% endif %}
-          </p>
-        </a>
+          </a>
   
-        <div class="dropdown-content-bag bg-color-secondary p-2" id="myDropdownBag">
+          <div class="dropdown-content-bag bg-color-secondary p-2" id="myDropdownBag">
           <div class="orange-line"></div>
           <p class="logo-font text-center"><strong>Shopping Bag</strong></p>
           <div class="orange-line"></div>
@@ -171,28 +189,19 @@
               </div>
             </div>
           </div>
+          </div>
         </div>
-      </div>
+    </div>
     </div>
   </header>
   
   <!-- Mobile Nav -->
-  <nav class="mobile-nav">
-    <a href="{% url 'home' %}#academy" class="nav-link nav-element">
-      <p class="nav-p">Academy</p>
-    </a>
-    <a href="{% url 'home' %}#market-logics" class="nav-link nav-element">
-      <p class="nav-p">Market Logics</p>
-    </a>
-    <a href="{% url 'home' %}#programs" class="nav-link nav-element">
-      <p class="nav-p">Programs</p>
-    </a>
-    <a href="{% url 'trading_platforms' %}" class="nav-link nav-element">
-      <p class="nav-p">Trading Platforms</p>
-    </a>
-    <a href="{% url 'get_started' %}" class="nav-link nav-element">
-      <p class="nav-p">Join the Hub</p>
-    </a>
+  <nav class="mobile-nav" id="mobileNavigation" aria-label="Mobile navigation">
+    <a href="{% url 'home' %}#academy" class="nav-link">Academy</a>
+    <a href="{% url 'home' %}#market-logics" class="nav-link">Market Logics</a>
+    <a href="{% url 'home' %}#programs" class="nav-link">Programs</a>
+    <a href="{% url 'trading_platforms' %}" class="nav-link">Trading Platforms</a>
+    <a href="{% url 'get_started' %}" class="nav-link">Join the Hub</a>
   </nav>
 
   {% block page_header %}
@@ -418,10 +427,10 @@
   <script>
     $(document).ready(function(){
       $('.arrow-container').on('click', function() {
-        var currentScroll = $(window).scrollTop();
-        var viewportHeight = $(window).height();
-        var newScroll = currentScroll + viewportHeight*1.05 ;
-        $('html, body').animate({ scrollTop: newScroll }, 'slow');
+        window.scrollBy({
+          top: window.innerHeight * 1.05,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
       });
     });
   </script>
@@ -433,8 +442,30 @@
         const mobile_menu = document.querySelector('.mobile-nav');
     
         menu_btn.addEventListener('click', function () {
-            menu_btn.classList.toggle('is-active');
-            mobile_menu.classList.toggle('is-active');
+            const isExpanded = menu_btn.getAttribute('aria-expanded') === 'true';
+            menu_btn.setAttribute('aria-expanded', String(!isExpanded));
+            menu_btn.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+            menu_btn.classList.toggle('is-active', !isExpanded);
+            mobile_menu.classList.toggle('is-active', !isExpanded);
+        });
+
+        mobile_menu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                menu_btn.setAttribute('aria-expanded', 'false');
+                menu_btn.setAttribute('aria-label', 'Open navigation menu');
+                menu_btn.classList.remove('is-active');
+                mobile_menu.classList.remove('is-active');
+            });
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && menu_btn.getAttribute('aria-expanded') === 'true') {
+                menu_btn.setAttribute('aria-expanded', 'false');
+                menu_btn.setAttribute('aria-label', 'Open navigation menu');
+                menu_btn.classList.remove('is-active');
+                mobile_menu.classList.remove('is-active');
+                menu_btn.focus();
+            }
         });
     });
     </script>
