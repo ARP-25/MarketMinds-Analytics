@@ -12,7 +12,7 @@
     content="THEE FOREX CRYPTO HUB offers practical Forex and crypto education, a structured trading course, and a community focused on disciplined learning.">
   <meta name="keywords"
     content="THEE FOREX CRYPTO HUB, Forex course, crypto education, trading education, technical analysis, risk management">
-  <meta name="theme-color" content="#151613">
+  <meta name="theme-color" content="#0b0d0b">
   {% endblock %}
 
   {% block extra_meta %}
@@ -20,7 +20,7 @@
 
   <script>
     (function () {
-      var preference = 'system';
+      var preference = 'dark';
       try {
         var savedPreference = localStorage.getItem('siteTheme');
         if (savedPreference === 'light' || savedPreference === 'dark') {
@@ -29,14 +29,11 @@
       } catch (error) {
         // The system theme remains available when browser storage is disabled.
       }
-      var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.themePreference = preference;
-      document.documentElement.dataset.theme = preference === 'system'
-        ? (systemPrefersDark ? 'dark' : 'light')
-        : preference;
+      document.documentElement.dataset.theme = preference;
       var themeColor = document.querySelector('meta[name="theme-color"]');
       if (themeColor) {
-        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#151613' : '#f7f6f1';
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#0b0d0b' : '#f5f4ef';
       }
     })();
   </script>
@@ -104,8 +101,8 @@
           <span class="bar"></span>
         </button>
 
-        <button class="theme-toggle" id="siteThemeToggle" type="button" aria-label="Appearance: System"
-          title="Appearance: System">
+        <button class="theme-toggle" id="siteThemeToggle" type="button" aria-label="Appearance: Dark"
+          title="Appearance: Dark">
           <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
         </button>
   
