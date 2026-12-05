@@ -3,6 +3,7 @@ from django.urls import reverse
 from django.contrib import messages
 from django.shortcuts import get_object_or_404
 from subscription.models import SubscriptionPlan
+from checkout.models import ActiveSubscription
 from django.conf import settings
 
 def bag(request):
@@ -46,6 +47,14 @@ def add_to_bag(request):
     if request.method == 'POST':
         subscription_plan_id = request.POST.get('subscription_plan_id')
         subscription_plan = get_object_or_404(SubscriptionPlan, id=subscription_plan_id)
+        if request.user.is_authenticated and ActiveSubscription.objects.filter(
+            user=request.user,
+            subscription_plan=subscription_plan,
+            status='active',
+            canceled_at__isnull=True,
+        ).exists():
+            messages.info(request, f"You already have an active {subscription_plan.title} membership.")
+            return redirect('membership')
         bag_items = request.session.get('bag_items', [])
         if subscription_plan_id not in bag_items:
             bag_items.append(subscription_plan_id)
@@ -53,7 +62,7 @@ def add_to_bag(request):
             messages.success(request, f"{subscription_plan} Subscription has been added to your Cart!") 
         else:
             messages.info(request, f"{subscription_plan} Subscription has been already added to your Cart!") 
-        return redirect('get_started')
+        return redirect('membership')
 
 
 

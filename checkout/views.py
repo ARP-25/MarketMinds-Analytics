@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, reverse, get_object_or_404, HttpResponse
 from django.views.decorators.http import require_POST
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.conf import settings
 from django.utils import timezone
 from django.core.mail import send_mail
@@ -232,13 +233,14 @@ def process_checkout(request, bag, payment_method_id, customer_id):
             status__in=['active']
         ).exists():
             messages.error(request, f"You already have an active subscription for {subscription_plan.title}.")
-            continue
+            return False
         success = process_or_renew_subscription(request, customer_id, payment_method_id, subscription_plan)
         if not success:
             return False
     return True
 
 
+@login_required
 def checkout(request):
     """
     Handles the checkout process for purchasing subscription plans.
