@@ -33,8 +33,8 @@ X_FRAME_OPTIONS = 'ALLOW-FROM https://ui.dev/amiresponsive'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['*', '8000-arp25-marketmindsanaly-f0kfoh7ork3.ws-eu107.gitpod.io', 'marketminds-analytics-31d309061593.herokuapp.com', 'https://6974-45-84-139-203.ngrok-free.app/']
-CSRF_TRUSTED_ORIGINS = ['https://b1c2-45-84-139-204.ngrok-free.app','https://marketminds-analytics-31d309061593.herokuapp.com']
+ALLOWED_HOSTS = ['*', 'fxcrypto-hub.vercel.app']
+CSRF_TRUSTED_ORIGINS = ['https://fxcrypto-hub.vercel.app']
 
 
 # Email Setup to enable django-allauth sending confimation etc
@@ -43,7 +43,7 @@ CSRF_TRUSTED_ORIGINS = ['https://b1c2-45-84-139-204.ngrok-free.app','https://mar
 #EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 # Production
-EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND')
+EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND') or 'django.core.mail.backends.smtp.EmailBackend'
 
 EMAIL_HOST = os.environ.get('EMAIL_HOST')
 EMAIL_PORT = os.environ.get('EMAIL_PORT')

@@ -1,0 +1,83 @@
+TRADING_PLATFORMS = (
+    {
+        'slug': 'metatrader-5',
+        'name': 'MetaTrader 5',
+        'maker': 'MetaQuotes',
+        'icon': 'fa-chart-line',
+        'summary': 'A multi-asset trading and analysis terminal. Your broker must support MetaTrader 5 to connect a trading account.',
+        'best_for': 'Broker-based trading and chart analysis',
+        'devices': ('Windows', 'macOS', 'Linux', 'Web', 'iOS', 'Android'),
+        'download_url': 'https://www.metatrader5.com/en/download',
+        'guide_url': 'https://www.metatrader5.com/en/terminal/help/startworking/authorization',
+        'guide_label': 'MetaTrader 5 account connection guide',
+        'setup_steps': (
+            'Check that your chosen broker supports MetaTrader 5. Start with a demo account and keep the demo login, password, and server details supplied by that broker.',
+            'Open the official MetaTrader 5 download page and choose the version for your device. Install the software from the vendor page, or use its official app-store links for mobile.',
+            'Launch the platform and choose “Login to Trade Account” from the File menu. Enter the account number, password, and exact server name provided by your broker.',
+            'Confirm that the connected account is marked demo before practising. Add a symbol to Market Watch, open its chart, and learn the order and risk controls without depositing money.',
+        ),
+        'caution': 'A MetaTrader installation does not create a brokerage account. Broker products, fees, server names, and regional availability vary.',
+    },
+    {
+        'slug': 'metatrader-4',
+        'name': 'MetaTrader 4',
+        'maker': 'MetaQuotes',
+        'icon': 'fa-chart-column',
+        'summary': 'A widely used Forex trading terminal. Availability depends on the broker; some brokers offer MT5 instead for new accounts.',
+        'best_for': 'Learning with a broker that specifically supports MT4',
+        'devices': ('Windows', 'macOS', 'Linux', 'iOS', 'Android'),
+        'download_url': 'https://www.metatrader4.com/en/download',
+        'guide_url': 'https://www.metatrader4.com/en/trading-platform',
+        'guide_label': 'MetaTrader 4 platform overview',
+        'setup_steps': (
+            'First confirm your broker offers MT4 and request a demo account. The broker supplies your login, password, and the correct trading server.',
+            'Use the official MetaTrader 4 download page to select an available desktop or mobile version. Follow the vendor installer prompts.',
+            'Open MT4 and choose “Login to Trade Account” from the File menu. Enter the broker-issued account number, password, and server exactly as provided.',
+            'Check the account and server details before practising. Use a demo account to explore charts and controls before considering any live account.',
+        ),
+        'caution': 'Do not assume an MT4 account can connect to MT5, or vice versa. Check platform compatibility with your broker before opening an account.',
+    },
+    {
+        'slug': 'tradingview',
+        'name': 'TradingView',
+        'maker': 'TradingView',
+        'icon': 'fa-chart-candlestick',
+        'summary': 'A charting and market-analysis workspace with a built-in paper-trading simulator. Broker connections, where available, are separate.',
+        'best_for': 'Chart study, watchlists, and simulated practice',
+        'devices': ('Web', 'Windows', 'macOS', 'iOS', 'Android'),
+        'download_url': 'https://www.tradingview.com/desktop/',
+        'guide_url': 'https://www.tradingview.com/support/solutions/43000516466-paper-trading-main-functionality/',
+        'guide_label': 'TradingView Paper Trading guide',
+        'setup_steps': (
+            'Create or sign in to a TradingView account. You can use its web charts without installing the desktop application.',
+            'Choose a symbol and check the exchange or data source shown with it. Different feeds can have different coverage, update speed, and availability.',
+            'To practise, open a chart, select the Trade panel, choose Paper Trading, and connect the simulated account. Practice uses virtual funds, not a live brokerage account.',
+            'Only connect an external broker from the Trade panel if that broker is supported and you have independently checked its terms and regulatory status.',
+        ),
+        'caution': 'TradingView is primarily a charting and analysis service. Its paper account is simulated; a live broker connection is a separate service.',
+    },
+    {
+        'slug': 'ctrader',
+        'name': 'cTrader',
+        'maker': 'Spotware',
+        'icon': 'fa-sliders',
+        'summary': 'A Forex and CFD trading platform available on desktop, web, and mobile through participating brokers.',
+        'best_for': 'Charting and demo practice with a cTrader-supported broker',
+        'devices': ('Windows', 'macOS', 'Web', 'iOS', 'Android'),
+        'download_url': 'https://www.ctrader.com/download/',
+        'guide_url': 'https://help.ctrader.com/ctrader/',
+        'guide_label': 'Official cTrader user guide',
+        'setup_steps': (
+            'Choose a broker that offers cTrader and request a demo account. Confirm the broker and account are available in your country.',
+            'Use the official cTrader download page to choose desktop, web, or mobile. Install only from the linked vendor or official app store.',
+            'Sign in using the cTrader or broker account details supplied for your account. The exact sign-in flow can vary by broker.',
+            'Select the demo account in the account menu and practise with virtual funds. Check the account label before entering any orders.',
+        ),
+        'caution': 'cTrader is software, not a broker. Account availability, instruments, fees, and account protections are determined by the broker.',
+    },
+)
+
+TRADING_PLATFORMS_BY_SLUG = {
+    platform['slug']: platform
+    for platform in TRADING_PLATFORMS
+}

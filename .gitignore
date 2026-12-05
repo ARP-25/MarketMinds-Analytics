@@ -11,3 +11,5 @@ cloudinary_python.txt
 *.pyc
 .env
 node_modules/
+.vercel
+.env*
