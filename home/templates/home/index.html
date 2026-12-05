@@ -15,7 +15,7 @@
         <p class="academy-hero-copy">Practical Forex and crypto education for learners who want to understand the markets, develop a process, and make their own informed decisions.</p>
         <div class="academy-actions">
             <a href="#academy" class="button-62 btn-start">Explore the course</a>
-            <a href="{% url 'get_started' %}" class="academy-secondary-link">Explore membership <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="{% url 'membership' %}" class="academy-secondary-link">Explore membership <i class="fa-solid fa-arrow-right"></i></a>
         </div>
         <p class="academy-hero-note">Learn at your pace. Practice before risking capital. No outcome is guaranteed.</p>
     </div>
@@ -132,6 +132,101 @@
         </div>
     </div>
 </section>
+
+
+<section class="academy-section" id="community">
+    <div class="container">
+        <div class="academy-section-heading">
+            <p class="academy-eyebrow">ONE COMMUNITY. ROOM TO GROW.</p>
+            <h2>Join the THEE FOREX CRYPTO HUB community.</h2>
+            <p>Start with our free community updates. If you want a closer learning environment, explore the private community option.</p>
+        </div>
+        <div class="row">
+            {% if community_settings and community_settings.telegram_url %}
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
+                <article class="academy-program-card h-100">
+                    <i class="fa-brands fa-telegram"></i>
+                    <h3>Telegram · Free</h3>
+                    <p>Follow community updates, market commentary, and general learning conversations. Free to join.</p>
+                    <a class="button-62 btn-start mt-3" href="{{ community_settings.telegram_url }}" target="_blank" rel="noopener noreferrer">Join Telegram <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+            </div>
+            {% endif %}
+            {% if community_settings and community_settings.discord_url %}
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
+                <article class="academy-program-card h-100">
+                    <i class="fa-brands fa-discord"></i>
+                    <h3>Private Discord</h3>
+                    <p>Join the private community for focused discussions, learning sessions, and peer support.</p>
+                    {% if community_settings.discord_joining_fee %}
+                    <p><strong>{{ community_settings.discord_fee_currency }} {{ community_settings.discord_joining_fee }}</strong> joining fee</p>
+                    {% else %}
+                    <p>Contact the team for current access details.</p>
+                    {% endif %}
+                    <a class="button-62 btn-start mt-3" href="{{ community_settings.discord_url }}" target="_blank" rel="noopener noreferrer">Explore Discord <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+            </div>
+            {% endif %}
+            {% if community_settings and community_settings.tiktok_url %}
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
+                <article class="academy-program-card h-100">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <h3>Follow on TikTok</h3>
+                    <p>Watch short educational videos, chart walkthroughs, and updates from the Hub.</p>
+                    <a class="button-62 btn-start mt-3" href="{{ community_settings.tiktok_url }}" target="_blank" rel="noopener noreferrer">Follow on TikTok <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+            </div>
+            {% endif %}
+            {% if not community_settings or not community_settings.telegram_url and not community_settings.discord_url and not community_settings.tiktok_url %}
+            <div class="col-12"><p class="text-center text-secondary-custom">Community links will be published here soon. Please check back for official access details.</p></div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% if community_settings and community_settings.broker_name and community_settings.broker_url %}
+<section class="academy-section" id="broker-partner">
+    <div class="container">
+        <div class="academy-founder-card">
+            <div class="academy-founder-mark"><i class="fa-solid fa-building-columns"></i></div>
+            <div>
+                <p class="academy-eyebrow">OPTIONAL BROKER PARTNER</p>
+                <h2>{{ community_settings.broker_name }}</h2>
+                <p>Explore this broker independently and review its regulation, fees, product terms, and suitability before opening an account.</p>
+                {% if community_settings.broker_features %}
+                <ul>{% for feature in community_settings.broker_features.splitlines %}<li>{{ feature }}</li>{% endfor %}</ul>
+                {% endif %}
+                {% if community_settings.broker_disclosure %}<p><small>{{ community_settings.broker_disclosure }}</small></p>{% endif %}
+                <a href="{{ community_settings.broker_url }}" class="button-62 btn-start" target="_blank" rel="sponsored nofollow noopener">Visit broker website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if member_testimonials %}
+<section class="academy-section" id="member-stories">
+    <div class="container">
+        <div class="academy-section-heading">
+            <p class="academy-eyebrow">COMMUNITY EXPERIENCES</p>
+            <h2>What our members say</h2>
+            <p>Experiences shared by community members. Individual learning experiences and trading outcomes vary.</p>
+        </div>
+        <div class="row">
+            {% for testimonial in member_testimonials %}
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
+                <article class="academy-program-card h-100">
+                    <div aria-label="5 out of 5 stars" class="mb-2">★★★★★</div>
+                    <p>“{{ testimonial.quote }}”</p>
+                    <h3>{{ testimonial.name }}</h3>
+                    {% if testimonial.location %}<p>{{ testimonial.location }}</p>{% endif %}
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
 
 <section class="academy-disclaimer" id="risk-notice" aria-label="Trading risk disclaimer">
     <div class="container">
