@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block extra_title %}| Membership{% endblock %}
+
+{% block extra_css %}
+<style>
+  .membership-page { padding: 72px 0 84px; background: var(--page-bg, transparent); }
+  .membership-hero { max-width: 850px; margin: 0 auto 42px; text-align: center; }
+  .membership-eyebrow { color: #36b9e9; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+  .membership-hero h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.08; margin: 14px 0; }
+  .membership-hero p { max-width: 690px; margin: 0 auto; color: var(--text-secondary, #a8b0bd); font-size: 1.05rem; }
+  .membership-welcome { display: inline-flex; gap: 8px; align-items: center; margin-top: 22px; padding: 8px 14px; border: 1px solid rgba(54,185,233,.35); border-radius: 999px; color: #36b9e9; font-size: .88rem; }
+  .membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 22px; align-items: stretch; }
+  .membership-card { display: flex; flex-direction: column; min-width: 0; padding: 25px; border: 1px solid rgba(130,150,175,.24); border-radius: 18px; background: rgba(22,31,45,.72); box-shadow: 0 16px 44px rgba(0,0,0,.13); }
+  .membership-card.is-active { border-color: rgba(45,190,133,.65); }
+  .membership-card h2 { margin: 0 0 10px; font-size: 1.45rem; font-weight: 800; }
+  .membership-card .plan-description { color: #aab5c4; min-height: 56px; }
+  .membership-price { margin: 18px 0; font-size: 2rem; font-weight: 800; color: #f6f8fb; }
+  .membership-price small { font-size: .82rem; font-weight: 500; color: #aab5c4; }
+  .membership-features { list-style: none; padding: 0; margin: 8px 0 24px; flex: 1; }
+  .membership-features li { display: flex; gap: 10px; margin: 0 0 11px; color: #d7dee8; }
+  .membership-features i { color: #36b9e9; margin-top: 4px; }
+  .membership-action { display: block; width: 100%; padding: 12px 16px; border: 0; border-radius: 9px; background: linear-gradient(110deg,#168bd0,#36b9e9); color: #fff; text-align: center; font-weight: 800; }
+  .membership-action:hover { color: #fff; text-decoration: none; filter: brightness(1.08); }
+  .membership-action.secondary { background: transparent; border: 1px solid rgba(54,185,233,.6); }
+  .membership-status { display: inline-block; width: fit-content; margin-bottom: 14px; padding: 5px 10px; border-radius: 999px; background: rgba(45,190,133,.13); color: #52d6a0; font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .membership-note { margin: 32px auto 0; max-width: 780px; color: #9ca8b8; text-align: center; font-size: .9rem; }
+  .membership-how { margin: 68px auto 0; max-width: 920px; }
+  .membership-how h2,.membership-faq h2 { margin-bottom: 24px; text-align: center; font-weight: 800; }
+  .membership-step { height: 100%; padding: 20px; border: 1px solid rgba(130,150,175,.2); border-radius: 14px; background: rgba(22,31,45,.42); }
+  .membership-step strong { display: block; margin-bottom: 7px; color: #36b9e9; }
+  .membership-faq { max-width: 850px; margin: 58px auto 0; }
+  .membership-faq details { padding: 17px 0; border-bottom: 1px solid rgba(130,150,175,.22); }
+  .membership-faq summary { cursor: pointer; font-weight: 700; }
+  .membership-faq p { margin: 10px 0 0; color: #aab5c4; }
+  @media (max-width: 575px) { .membership-page { padding: 48px 0 60px; } .membership-card { padding: 21px; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="membership-page">
+  <div class="container container-big">
+    <header class="membership-hero">
+      <div class="membership-eyebrow">Learn with structure. Trade with discipline.</div>
+      <h1>Choose your membership</h1>
+      <p>Get access to the learning resources and market education that match your goals. Review the available plans below and manage your membership from your account.</p>
+      {% if user.is_authenticated %}
+        <div class="membership-welcome"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Welcome back, {{ user.first_name|default:user.username }}</div>
+      {% else %}
+        <div class="membership-welcome"><i class="fa-solid fa-lock" aria-hidden="true"></i> Sign in is only needed when you proceed to checkout</div>
+      {% endif %}
+    </header>
+
+    {% if subscription_plans %}
+      <section class="membership-grid" aria-label="Available membership plans">
+        {% for plan in subscription_plans %}
+          <article class="membership-card {% if plan.id in active_plan_ids %}is-active{% endif %}">
+            {% if plan.id in active_plan_ids %}
+              <span class="membership-status"><i class="fa-solid fa-check" aria-hidden="true"></i> Active membership</span>
+            {% endif %}
+            <h2>{{ plan.title }}</h2>
+            <p class="plan-description">{{ plan.description }}</p>
+            <div class="membership-price">$ {{ plan.price }} <small>/ month</small></div>
+            <ul class="membership-features">
+              {% for detail in plan.details|split_by_comma %}
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ detail }}</span></li>
+              {% empty %}
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Access to the resources described above</span></li>
+              {% endfor %}
+            </ul>
+            {% if plan.id in active_plan_ids %}
+              <a class="membership-action secondary" href="{% url 'view_profile' %}">Go to my account</a>
+            {% elif plan.id in bag_plan_ids %}
+              <a class="membership-action" href="{% url 'checkout' %}"><i class="fa-solid fa-lock" aria-hidden="true"></i> Continue to checkout</a>
+            {% else %}
+              <form method="post" action="{% url 'add_to_bag' %}">
+                {% csrf_token %}
+                <input type="hidden" name="subscription_plan_id" value="{{ plan.id }}">
+                <button class="membership-action" type="submit">Choose this plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </form>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </section>
+    {% else %}
+      <div class="text-center py-5">
+        <h2>No open memberships at the moment</h2>
+        <p class="text-secondary-custom">There are currently no membership plans available to join. Please check back later or contact our team for updates.</p>
+        <a class="membership-action d-inline-block" style="max-width:230px" href="https://wa.me/254742117222" target="_blank" rel="noopener">Contact the Hub</a>
+      </div>
+    {% endif %}
+
+    <p class="membership-note">Membership access is activated after payment is confirmed. Trading involves risk; educational materials and market insights do not guarantee results or profits.</p>
+
+    <section class="membership-how">
+      <h2>How membership works</h2>
+      <div class="row">
+        <div class="col-md-4 mb-3"><div class="membership-step"><strong>01 · Choose a plan</strong><span>Compare the included learning resources and select the membership you want.</span></div></div>
+        <div class="col-md-4 mb-3"><div class="membership-step"><strong>02 · Secure checkout</strong><span>Sign in or create an account, then complete payment through the checkout process.</span></div></div>
+        <div class="col-md-4 mb-3"><div class="membership-step"><strong>03 · Access your account</strong><span>Once payment is confirmed, your membership status is updated and you can continue to your account.</span></div></div>
+      </div>
+    </section>
+
+    <section class="membership-faq" aria-label="Membership frequently asked questions">
+      <h2>Membership questions</h2>
+      <details><summary>What if I already have an account?</summary><p>Sign in first. This page will recognise your active membership and show an Active label instead of offering you the same plan again.</p></details>
+      <details><summary>What if I already have an active plan?</summary><p>You can open your account to review your subscriptions. You will not be offered the same active plan for another purchase here.</p></details>
+      <details><summary>When does my membership become active?</summary><p>Membership access should be granted after the payment provider confirms the transaction and the subscription record is updated.</p></details>
+      <details><summary>Does membership guarantee trading profits?</summary><p>No. Trading involves risk. The Hub provides educational resources and market insights, not guaranteed returns or personalised financial advice.</p></details>
+    </section>
+  </div>
+</main>
+{% endblock %}

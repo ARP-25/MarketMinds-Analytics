@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block extra_title %}| {{ platform.name }} Setup{% endblock %}
+
+{% block content %}
+<main class="platform-detail-page">
+  <div class="container">
+    <a class="platform-back-link" href="{% url 'trading_platforms' %}">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All trading platforms
+    </a>
+
+    <header class="platform-detail-header">
+      <div class="platform-card-icon"><i class="fa-solid {{ platform.icon }}" aria-hidden="true"></i></div>
+      <p class="platform-maker">{{ platform.maker }}</p>
+      <h1>{{ platform.name }}</h1>
+      <p class="platform-detail-summary">{{ platform.summary }}</p>
+      <ul class="platform-device-list" aria-label="Supported devices">
+        {% for device in platform.devices %}
+        <li>{{ device }}</li>
+        {% endfor %}
+      </ul>
+      <div class="platform-card-actions">
+        <a class="platform-button platform-button-primary" href="{{ platform.download_url }}"
+          target="_blank" rel="noopener noreferrer">Open official downloads</a>
+        <a class="platform-button platform-button-secondary" href="{{ platform.guide_url }}"
+          target="_blank" rel="noopener noreferrer">{{ platform.guide_label }}</a>
+      </div>
+    </header>
+
+    <section class="platform-setup" aria-labelledby="platformSetupTitle">
+      <p class="academy-eyebrow">STEP-BY-STEP</p>
+      <h2 id="platformSetupTitle">Set up {{ platform.name }}</h2>
+      <ol>
+        {% for step in platform.setup_steps %}
+        <li><span>{{ forloop.counter }}</span><p>{{ step }}</p></li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <aside class="platform-safety-note" aria-label="Platform and account notice">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <p>{{ platform.caution }} Use demo or paper trading while learning, and verify any live account details directly with the provider.</p>
+    </aside>
+  </div>
+</main>
+{% endblock %}

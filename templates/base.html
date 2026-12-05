@@ -9,13 +9,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description"
-    content="MarketMinds Analytics offers professional market analyses and trading insights for successful traders. Gain profound insights into financial markets, maximize your trading success, and explore the world of Bitcoin, Forex, and Stocks. Subscribe today!">
+    content="THEE FOREX CRYPTO HUB offers practical Forex and crypto education, a structured trading course, and a community focused on disciplined learning.">
   <meta name="keywords"
-    content="Market analyses, Trading, Subscriptions, Trading insights, Financial markets, Successful trading, Bitcoin, Forex, Stocks">
+    content="THEE FOREX CRYPTO HUB, Forex course, crypto education, trading education, technical analysis, risk management">
+  <meta name="theme-color" content="#151613">
   {% endblock %}
 
   {% block extra_meta %}
   {% endblock %}
+
+  <script>
+    (function () {
+      var preference = 'system';
+      try {
+        var savedPreference = localStorage.getItem('siteTheme');
+        if (savedPreference === 'light' || savedPreference === 'dark') {
+          preference = savedPreference;
+        }
+      } catch (error) {
+        // The system theme remains available when browser storage is disabled.
+      }
+      var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.themePreference = preference;
+      document.documentElement.dataset.theme = preference === 'system'
+        ? (systemPrefersDark ? 'dark' : 'light')
+        : preference;
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#151613' : '#f7f6f1';
+      }
+    })();
+  </script>
 
   {% block corecss %}
   <!-- Bootstrap  -->
@@ -47,47 +71,49 @@
 
   {% block extra_js %}
   {% endblock %}
-  <link rel="icon" type="image/x-icon"
-    href="https://res.cloudinary.com/dbui0ebjv/image/upload/v1710761972/MarketMinds-Logo_gu9azl.png">
-  <title>MarketMinds Analytics {% block extra_title %}{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml"
+    href="{% static 'images/forex-crypto-hub.svg' %}">
+  <title>THEE FOREX CRYPTO HUB {% block extra_title %}{% endblock %}</title>
 </head>
 
 <body>
+  <div class="site-scroll-progress" id="siteScrollProgress" aria-hidden="true"></div>
   <!-- Header -->
-  <header class="container-fluid py-1 px-lg-5 sticky">
-    <div class="row">
-      <div class="offset col-6 offset-lg-0 col-lg-3 d-flex align-items-center justify-content-start">
-        <a href="{% url 'home' %}" aria-label="Home">
-          <span class="logo-1">MarketMinds</span>
-          <span class="logo-2">Analytics</span>
-        </a>
-      </div>
-  
-      <nav class="main-nav col-6">
-        <div class="d-flex align-items-center justify-content-center">
-          <a href="{% url 'home' %}" class="nav-link nav-element" aria-label="Home">
-            <p class="nav-p">Home</p>
-          </a>
-          <a href="{% url 'trade_insights' %}" class="nav-link nav-element" aria-label="Trade Insights">
-            <p class="nav-p">Trade Insights</p>
-          </a>
-          <a href="{% url 'get_started' %}" class="nav-link nav-element" aria-label="Get Started">
-            <p class="nav-p">Get Started</p>
-          </a>
+  <header class="site-header sticky">
+    <div class="site-header-inner">
+      <a href="{% url 'home' %}" class="brand-lockup" aria-label="THEE FOREX CRYPTO HUB home">
+        <span class="brand-line-main">THEE FOREX</span>
+        <span class="brand-line-sub">CRYPTO HUB</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <div class="site-header-nav-links">
+          <a href="{% url 'home' %}#academy" class="nav-link site-header-link" aria-label="Trading Academy">Academy</a>
+          <a href="{% url 'home' %}#market-logics" class="nav-link site-header-link" aria-label="Market Logics strategy">Market Logics</a>
+          <a href="{% url 'home' %}#programs" class="nav-link site-header-link" aria-label="Programs and services">Programs</a>
+          <a href="{% url 'trading_platforms' %}" class="nav-link site-header-link" aria-label="Trading Platforms">Trading Platforms</a>
+          <a href="{% url 'membership' %}" class="nav-link site-header-link" aria-label="Membership">Membership</a>
+          <a href="{% url 'home' %}#service-offers" class="nav-link site-header-link" aria-label="Our services">Our Services</a>
+          <a href="{% url 'membership' %}" class="nav-link site-header-link nav-link-cta" aria-label="Get Started">Join the Hub</a>
         </div>
       </nav>
-  
-      <div class="col-6 col-lg-3 d-flex align-items-center justify-content-end">
-        <button class="hamburger mr-sm-3" aria-label="Menu">
+
+      <div class="site-header-actions">
+        <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="mobileNavigation">
           <span class="bar"></span>
         </button>
+
+        <button class="theme-toggle" id="siteThemeToggle" type="button" aria-label="Appearance: System"
+          title="Appearance: System">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
   
-        <a href="#" class="inherit-color nav-element mr-sm-3 pr-lg-3 p-2 p-l-3" id="dropdownMenu"
-          aria-label="Profile Dropdown Menu">
-          <p class="nav-p nav-fa mb-0"><i class="far fa-user"></i></p>
-        </a>
-  
-        <div class="dropdown-content bg-color-secondary" id="myDropdown">
+        <div class="site-header-dropdown">
+          <a href="#" class="site-header-icon inherit-color" id="dropdownMenu" aria-label="Profile menu">
+            <i class="far fa-user" aria-hidden="true"></i>
+          </a>
+          <div class="dropdown-content bg-color-secondary" id="myDropdown">
           {% if not user.is_authenticated %}
           <a class="d-block element p-1 m-1" href="{% url 'account_login' %}" aria-label="Login">Login</a>
           <a class="d-block element p-1 m-1" href="{% url 'account_signup' %}" aria-label="Register">Register</a>
@@ -98,18 +124,18 @@
           <a class="d-block element p-1 m-1" href="{% url 'AdminAccessSubscription' %}" aria-label="Admin Access">Admin Access</a>
           {% endif %}
           {% endif %}
+          </div>
         </div>
         
-        <a href="{% url 'bag' %}" class="inherit-color nav-element pr-lg-2 p-2 p-l-3" id="dropdownBag" aria-label="Shopping Bag">
-          <p class="nav-p nav-fa mb-0" style="position: relative;">
-            <i class="fas fa-shopping-bag"></i>
+        <div class="site-header-dropdown">
+          <a href="{% url 'bag' %}" class="site-header-icon inherit-color" id="dropdownBag" aria-label="Shopping bag">
+            <i class="fas fa-shopping-bag" aria-hidden="true"></i>
             {% if bag_items|length > 0 %}
             <span class="badge">{{ bag_items|length }}</span>
             {% endif %}
-          </p>
-        </a>
+          </a>
   
-        <div class="dropdown-content-bag bg-color-secondary p-2" id="myDropdownBag">
+          <div class="dropdown-content-bag bg-color-secondary p-2" id="myDropdownBag">
           <div class="orange-line"></div>
           <p class="logo-font text-center"><strong>Shopping Bag</strong></p>
           <div class="orange-line"></div>
@@ -165,22 +191,21 @@
               </div>
             </div>
           </div>
+          </div>
         </div>
-      </div>
+    </div>
     </div>
   </header>
   
   <!-- Mobile Nav -->
-  <nav class="mobile-nav">
-    <a href="{% url 'home' %}" class="nav-link nav-element">
-      <p class="nav-p">Home</p>
-    </a>
-    <a href="{% url 'trade_insights' %}" class="nav-link nav-element">
-      <p class="nav-p">Trade Insight</p>
-    </a>
-    <a href="{% url 'get_started' %}" class="nav-link nav-element">
-      <p class="nav-p">Get Started</p>
-    </a>
+  <nav class="mobile-nav" id="mobileNavigation" aria-label="Mobile navigation">
+    <a href="{% url 'home' %}#academy" class="nav-link">Academy</a>
+    <a href="{% url 'home' %}#market-logics" class="nav-link">Market Logics</a>
+    <a href="{% url 'home' %}#programs" class="nav-link">Programs</a>
+    <a href="{% url 'trading_platforms' %}" class="nav-link">Trading Platforms</a>
+    <a href="{% url 'membership' %}" class="nav-link">Membership</a>
+    <a href="{% url 'home' %}#service-offers" class="nav-link">Our Services</a>
+    <a href="{% url 'membership' %}" class="nav-link">Join the Hub</a>
   </nav>
 
   {% block page_header %}
@@ -222,11 +247,11 @@
           </div>
           <div class="footer-logo">
             <a href="{% url 'home' %}" aria-label="Home" >
-              MarketMinds Analytics
+              THEE FOREX CRYPTO HUB
             </a>
           </div>
           <div class="footer-description text-secondary-custom">
-            Profitable Trades, Market Insights, Guaranteed Success
+            Practical Forex and crypto education built around discipline and risk awareness.
           </div>   
         </div>
       </div>
@@ -240,21 +265,21 @@
           </div>
           <div class="footer-logo">
             <a href="{% url 'get_started' %}" class="d-block">
-              Crypto
+              Crypto Academy
             </a>
             <a href="{% url 'get_started' %}" class="d-block">
-              Stocks
+              Trading Course
             </a>
             <a href="{% url 'get_started' %}" class="d-block">
-              Forex
+              Forex Academy
             </a>
             <hr class="custom-divider">
             <a href="{% url 'trade_insights' %}" class="d-block clear-both">
-              Trade Insights
+              Trading Insights
             </a>
           </div>
           <div class="footer-description text-secondary-custom">
-            Unleash the Power of Data-Driven Financial Insights
+            Learn the markets with structure, practice, and a clear process.
           </div>  
         </div>
       </div>
@@ -292,13 +317,13 @@
           <div class="text-secondary-custom">
             FAQ<i class="fa-solid fa-comment pl-2"></i>
           </div> 
-          <div class="faq-container">
-              <div class="faq-question d-flex justify-content-between ">What is MarketMinds Analytics?<i class="fa-solid fa-angle-down pl-2"></i></div>
-              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">MarketMinds Analytics is a platform offering comprehensive insights into crypto, stocks, and forex markets, equipped with state-of-the-art analytical tools.</div>
-              <div class="faq-question d-flex justify-content-between  mt-2">How can I trust the data provided?<i class="fa-solid fa-angle-down pl-2"></i></div>
-              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">Our data is sourced from reliable and reputable financial databases, ensuring accuracy and trustworthiness for your investment decisions.</div>
-              <div class="faq-question d-flex justify-content-between  mt-2">What makes MarketMinds Analytics unique?<i class="fa-solid fa-angle-down pl-2"></i></div>
-              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">Our platform uniquely combines real-time market data, expert insights, and advanced tools to provide a comprehensive solution for traders and investors of all levels.</div>
+          <div class="faq-container" id="faq">
+              <div class="faq-question d-flex justify-content-between ">What is THEE FOREX CRYPTO HUB?<i class="fa-solid fa-angle-down pl-2"></i></div>
+              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">THEE FOREX CRYPTO HUB is a trading education community with structured Forex and crypto learning programs.</div>
+              <div class="faq-question d-flex justify-content-between  mt-2">Is this financial advice?<i class="fa-solid fa-angle-down pl-2"></i></div>
+              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">No. Materials are educational only and are not personalized investment advice or a promise of trading results.</div>
+              <div class="faq-question d-flex justify-content-between  mt-2">What is Market Logics?<i class="fa-solid fa-angle-down pl-2"></i></div>
+              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">Market Logics is the course's structured approach to studying trendlines, imbalances, and liquidity while keeping risk in view.</div>
           </div>
           <div class="footer-description text-secondary-custom">
             Feel free to ask us anything via one of our Social Links
@@ -306,31 +331,82 @@
         </div>
       </div>
     </div>
-
-    <!-- Footer Developed By -->
-    <div class="row mr-4 ml-4 mt-3 mb-5 developed-by text-secondary-custom">
-      <div class="developed-by-content">
-        <hr class="custom-footer-line">
-        <div class="clear-both ">
-          Developed by
-        </div>
-        <div>
-          <a href="https://github.com/ARP-25" target="_blank" rel="noopener">
-            <div class="d-flex justify-content-between footer-links">
-              <span class="text-secondary-custom">github.com/ARP-25/</span><i class="fa-brands fa-github text-secondary-custom"></i>
-            </div>
-          </a>
-          <a href="https://www.linkedin.com/in/angeloroccopucci/" target="_blank" rel="noopener">
-            <div class="d-flex justify-content-between footer-links">
-            <span class="text-secondary-custom">in/angeloroccopucci/</span><i class="fa-brands fa-linkedin text-secondary-custom"></i>
-            </div>
-          </a>
-        </div>
-      </div> 
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; {% now "Y" %} THEE FOREX CRYPTO HUB. All rights reserved.</p>
+      <nav class="footer-bottom-links" aria-label="Footer links">
+        <a href="{% url 'about_us' %}">About Us</a>
+        <a href="{% url 'terms_of_service' %}">Terms of Service</a>
+        <a href="{% url 'privacy_notice' %}">Privacy Notice</a>
+        <a href="{% url 'risk_disclaimer' %}">Risk Disclaimer</a>
+        <a href="{% url 'home' %}#faq">FAQ</a>
+        <a href="mailto:theeforexcryptohub@gmail.com">Email Us</a>
+        <a href="https://wa.me/254742117222?text=Hi%2C%20I%27d%20like%20to%20contact%20THEE%20FOREX%20CRYPTO%20HUB." target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
     </div>
 
   </footer>
 
+  <div class="contact-widget">
+    <div class="contact-options" id="contactOptions" hidden aria-hidden="true">
+      <a class="contact-option" href="https://wa.me/254742117222?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20THEE%20FOREX%20CRYPTO%20HUB." target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <span>WhatsApp</span>
+      </a>
+      <button class="contact-option" type="button" id="openAssistant">
+        <i class="fa-solid fa-robot" aria-hidden="true"></i>
+        <span>AI assistant</span>
+      </button>
+    </div>
+
+    <section class="assistant-panel" id="assistantPanel" role="dialog" aria-modal="false"
+      aria-labelledby="assistantTitle" aria-describedby="assistantDescription" tabindex="-1" hidden>
+      <div class="assistant-panel-header">
+        <div>
+          <strong id="assistantTitle">Learning assistant</strong>
+          <span id="assistantDescription">Ask about Forex, crypto, and our learning programs.</span>
+        </div>
+        <div class="assistant-panel-actions">
+          <button class="assistant-action" type="button" id="assistantTheme" aria-label="Switch to light mode"
+            title="Switch to light mode">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          </button>
+          <button class="assistant-action" type="button" id="clearAssistant" aria-label="Clear conversation"
+            title="Clear conversation">
+            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+          </button>
+          <button class="assistant-action" type="button" id="closeAssistant" aria-label="Close assistant"
+            title="Close assistant">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="assistant-suggestions" id="assistantSuggestions" aria-label="Suggested questions">
+        <button type="button" class="assistant-suggestion">Explain Market Logics</button>
+        <button type="button" class="assistant-suggestion">How do I manage trading risk?</button>
+        <button type="button" class="assistant-suggestion">What does the course cover?</button>
+      </div>
+      <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="assistant-message assistant-message-bot">Hi! I can help explain our Forex and crypto course, Market Logics, and learning programs. I can’t provide personal financial advice or live market prices.</div>
+      </div>
+      <form class="assistant-form" id="assistantForm" action="{% url 'chat_assistant' %}" method="post">
+        {% csrf_token %}
+        <label class="sr-only" for="assistantInput">Your message</label>
+        <input id="assistantInput" name="message" type="text" maxlength="2000" autocomplete="off" placeholder="Type your question..." required>
+        <button type="submit" aria-label="Send message" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+      </form>
+      <div class="assistant-footer">
+        <span id="assistantCharacterCount" aria-live="off">0 / 2000</span>
+        <p class="assistant-disclaimer">AI-processed messages: don’t share sensitive information. Education only; trading involves risk.</p>
+      </div>
+    </section>
+
+    <button class="contact-toggle" type="button" id="contactToggle" aria-expanded="false" aria-controls="contactOptions assistantPanel">
+      <i class="fa-solid fa-comments" aria-hidden="true"></i>
+      <span>Chat with us</span>
+    </button>
+  </div>
+
+  <script src="{% static 'js/contact-chat.js' %}"></script>
 
   {% block postloadjs %}
   {{ block.super }}
@@ -355,10 +431,10 @@
   <script>
     $(document).ready(function(){
       $('.arrow-container').on('click', function() {
-        var currentScroll = $(window).scrollTop();
-        var viewportHeight = $(window).height();
-        var newScroll = currentScroll + viewportHeight*1.05 ;
-        $('html, body').animate({ scrollTop: newScroll }, 'slow');
+        window.scrollBy({
+          top: window.innerHeight * 1.05,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
       });
     });
   </script>
@@ -370,8 +446,30 @@
         const mobile_menu = document.querySelector('.mobile-nav');
     
         menu_btn.addEventListener('click', function () {
-            menu_btn.classList.toggle('is-active');
-            mobile_menu.classList.toggle('is-active');
+            const isExpanded = menu_btn.getAttribute('aria-expanded') === 'true';
+            menu_btn.setAttribute('aria-expanded', String(!isExpanded));
+            menu_btn.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+            menu_btn.classList.toggle('is-active', !isExpanded);
+            mobile_menu.classList.toggle('is-active', !isExpanded);
+        });
+
+        mobile_menu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                menu_btn.setAttribute('aria-expanded', 'false');
+                menu_btn.setAttribute('aria-label', 'Open navigation menu');
+                menu_btn.classList.remove('is-active');
+                mobile_menu.classList.remove('is-active');
+            });
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && menu_btn.getAttribute('aria-expanded') === 'true') {
+                menu_btn.setAttribute('aria-expanded', 'false');
+                menu_btn.setAttribute('aria-label', 'Open navigation menu');
+                menu_btn.classList.remove('is-active');
+                mobile_menu.classList.remove('is-active');
+                menu_btn.focus();
+            }
         });
     });
     </script>

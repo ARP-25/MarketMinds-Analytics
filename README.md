@@ -1,16 +1,14 @@
-# MarketMinds Analytics
+# THEE FOREX CRYPTO HUB
 ![titleimage](https://res.cloudinary.com/dbui0ebjv/image/upload/v1711241305/amiresponsive_b86ttt.png) 
 
 
 ## Introduction
-My platform is a Django-based solution for managing and selling subscription plans in the trading sector. It features a custom admin panel that allows site administrators to control subscription plans thoroughly, with complete CRUD (Create, Read, Update, Delete) capabilities. Integrated with Stripe API, the platform ensures secure payment processing and maintains database integrity through Stripe webhooks for all subscription-related operations.
+**THEE FOREX CRYPTO HUB** is a Forex and crypto trading education community. Its learning program covers market fundamentals, technical and fundamental analysis, trading psychology, planning, backtesting, demo practice, and risk awareness. The platform also includes subscription management, member resources, and Stripe-powered payment processing.
 
-Additionally, the platform includes 'Trade Insights,' a content delivery system that allows for the direct provision of trading resources and information to subscribers, bypassing the need for external media platforms. Administrators have full control over this content, ensuring timely and relevant updates.
+The Market Logics Strategy taught in the course combines trendlines, imbalance (fair value gaps), and liquidity analysis as an educational framework. Course material and market discussions are informational and do not guarantee trading outcomes.
 
-A key component is the 'Platform Metrics' section in the admin panel, providing administrators with essential financial data and metrics about the site and its subscriptions. This helps in making informed decisions about the site's operation and growth.
-
-Overall, the platform offers a comprehensive toolset for subscription management and content delivery in the trading domain, emphasizing security, reliability, and ease of administration.
-[Click here to view the Live Project](https://marketminds-analytics-31d309061593.herokuapp.com/).
+The hub also provides a place for members to learn together and explore Forex and crypto resources. Trading involves substantial risk, including the possible loss of capital.
+[Visit THEE FOREX CRYPTO HUB](https://fxcrypto-hub.vercel.app/).
 
 Note: Admin Credentials to test full functionality are available on request.
 
@@ -90,6 +88,14 @@ Note: Admin Credentials to test full functionality are available on request.
     ![titleimage](https://res.cloudinary.com/dbui0ebjv/image/upload/v1711296236/profile_info_3_orjbjo.png)  
     ![titleimage](https://res.cloudinary.com/dbui0ebjv/image/upload/v1711296236/profile_info_2_iir0v7.png)  
 
+-   **F 9.0 - Trading Platforms**
+    -   **F 9.1** - Directory of MetaTrader 4, MetaTrader 5, TradingView, and cTrader
+    -   **F 9.2** - Official vendor download links and a setup guide for each platform
+    -   Platform notes explain broker compatibility and encourage demo or simulated practice.
+
+-   **F 10.0 - Site Appearance and Motion**
+    -   System-aware dark and light themes with a saved manual preference
+    -   Smooth scrolling, a reading progress indicator, and reduced-motion support
 
 -   **F X.X - Planned Features**
     -   Additional Platform Metrics
@@ -158,6 +164,7 @@ Note: Admin Credentials to test full functionality are available on request.
 | F 6.1      | Trade Insight CRUD                                   |              |              |              |              | ✔            |              |              |              |
 | F 7.1      | Financial Metrics Data Charts Diagrams               |              |              |              |              |              |              |              | ✔            |
 | F 8.1-8.2  | User Profile Information and Subscription Terminal   |              |              | ✔            |              |              | ✔            |              |              |
+| F 9.1-9.2  | Trading platform directory, official downloads, setup guides |      |              |              |              |              |              |              |              |
 
 Legend:
 ✔ - This feature supports the corresponding user story.
@@ -165,8 +172,7 @@ Legend:
 
 
 ## Technical Details and Design
-### ERD-Diagram
-![titelimage](https://res.cloudinary.com/dbui0ebjv/image/upload/v1711296246/ERD_MMA_uncut_kyd9qi.png)
+The Django models cover user profiles, subscriptions, and platform financial metrics.
 
 ### Database Models
 #### UserProfile
@@ -280,13 +286,8 @@ The use of Django signals and Stripe webhooks ensures real-time data integrity a
     -  For Styling the Bootstrap 4.6.2 library was imported. Additionaly you will find some custom CSS in the project level static folder, app level static folder and occasionally inline styling to fit in some custom needs.
 
 -   ### Colour Scheme
-    -  The color Scheme is adjusted to mainly provide good contrast and readability but still offers an appealing design and fit the theme of Trading.
-    -  As "theme-color" I chose #00b4d8 which is a modern and eye catching blue. I used this also to design the MarketMinds Analytics Logo, coloring buttons and various other element's.
-    -  For background's and menu element's I decided to utilizie a color panel consisting of #0d1b2a, #1b263b, #415a77 and , #1b4965. These color in conjunction provide good contrast and complement each other.
-    -  For seperation lines I chose a signaling color #FCA311.
-    -  Font Color is adjusted through the game to give good contrast to specific background-color.
-        -   Color Palette
-        ![ColorPalette](https://res.cloudinary.com/dbui0ebjv/image/upload/v1705672444/color_palette_xct6l3.png)
+    -  The site uses a charcoal-and-sage dark palette and a warm, neutral light palette, with contrast-focused text and controls.
+    -  The initial appearance follows the visitor's system preference. The header control cycles through system, light, and dark modes, and saves manual choices in the browser.
 
 -   ### Typography
     -   Google Fonts was utilized to import fonts into styles.css. Lato was chosen for the majority of the content due to its excellent readability. Rubik Mono One was selected for specific titles and various elements to make them stand out and distinguish them from the rest of the content.
@@ -317,7 +318,7 @@ The use of Django signals and Stripe webhooks ensures real-time data integrity a
 
 - [GitHub:](https://github.com/) Repository for the project's code, facilitating version control and collaboration.
 
-- [Heroku:](https://heroku.com) Platform used for deploying the project to make it accessible online.
+- [Vercel:](https://vercel.com) Platform used to deploy and host the project.
 
 - [Django:](https://docs.djangoproject.com/en/5.0/) Main framework for rapid development and pragmatic design in Python.
 
@@ -337,7 +338,7 @@ The use of Django signals and Stripe webhooks ensures real-time data integrity a
 
 - [stripe:](https://stripe.com/docs) Payment processing library for secure credit card payments on checkout.
 
-- [aws-s3-bucket:](https://docs.aws.amazon.com/s3/) Storage connected with Django application to store and serve media and static files to Heroku.
+- [aws-s3-bucket:](https://docs.aws.amazon.com/s3/) Optional storage for serving static and media files.
 
 - [boto3:](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html) AWS SDK for Python, interacts with AWS services, used for managing static and media files on Amazon S3.
 
@@ -412,13 +413,13 @@ The use of Django signals and Stripe webhooks ensures real-time data integrity a
 
 ### W3C CSS Validator (https://jigsaw.w3.org/css-validator/)
 #### Files Validated and Error-Free:
-- MarketMinds-Analytics\static\css\base.css
+- Forex-Crypto-Hub\static\css\base.css
 ### JSHint JS Validator (https://jshint.com/)
 #### Files Validated and Error-Free:
-- MarketMinds-Analytics\static\js\base.js
-- MarketMinds-Analytics\checkout\static\checkout\js\active_subscription_handler.js
-- MarketMinds-Analytics\checkout\static\checkout\js\stripe_elements.js
-- MarketMinds-Analytics\profiles\static\profiles\js\profiles.js
+- Forex-Crypto-Hub\static\js\base.js
+- Forex-Crypto-Hub\checkout\static\checkout\js\active_subscription_handler.js
+- Forex-Crypto-Hub\checkout\static\checkout\js\stripe_elements.js
+- Forex-Crypto-Hub\profiles\static\profiles\js\profiles.js
 
 
 ### Performance
@@ -558,71 +559,17 @@ Extensive testing practices were a cornerstone of my commitment to reliability a
 
 
 ## Deployment
-### Deployment to Heroku:
 
-1. **Create a new Database at ElephantSQL:**
-   - Set up a new database on ElephantSQL, an external PostgreSQL database service.
+The production site is hosted on Vercel at [fxcrypto-hub.vercel.app](https://fxcrypto-hub.vercel.app/).
 
-2. **Create a new Heroku App:**
-   - Set up a new Heroku app for deploying the project.
-
-3. **Save Database URL as Config Var in Heroku:**
-   - Obtain the database URL from ElephantSQL and save it as a config variable in Heroku (e.g., `DATABASE_URL`).
-
-4. **Install Required Packages:**
-   - Install `dj_database_url` and `psycopg2` using the command `pip3 install dj_database_url==0.5.0 psycopg2`, which are necessary to connect to an external database.
-   - Save the installed packages using `pip3 freeze > requirements.txt`.
-
-5. **Update Django Settings:**
-   - Import `dj_database_url` in the project settings.
-   - Modify the `DATABASES` setting to dynamically choose the appropriate database based on the environment:
-     ```python
-     if 'DATABASE_URL' in os.environ:
-         DATABASES = {
-             'default': dj_database_url.parse(os.environ.get('DATABASE_URL'))
-         }
-     else:
-         DATABASES = {
-             'default': {
-                 'ENGINE': 'django.db.backends.sqlite3',
-                 'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
-             }
-         }
-     ```
-
-6. **Database Migrations and Superuser:**
-   - Run `python3 manage.py showmigrations` to ensure all migrations are listed.
-   - Apply migrations with `python3 manage.py migrate`.
-   - If applicable, load fixture data using `python3 manage.py loaddata "fixtures"`.
-   - Create a superuser with `python3 manage.py createsuperuser`.
-
-7. **Configure Procfile for Gunicorn:**
-   - Install Gunicorn with `pip3 install gunicorn` and save the package in `requirements.txt`.
-   - Create a `Procfile` with the command `web: gunicorn marketminds_analytics.wsgi`.
-
-8. **Heroku Deployment:**
-   - Log in to Heroku with `heroku login`.
-   - Temporarily disable static file collection with `heroku config:set DISABLE_COLLECTSTATIC=1 --app marketminds-analytics`.
-   - Add Heroku as a remote branch with `git remote add heroku marketminds-analytics`.
-   - Deploy the project to Heroku using `git push heroku master`.
-
-9. **Configure Allowed Hosts:**
-   - After deployment, access the Heroku app URL from the error message.
-   - Add the Heroku app URL to the `ALLOWED_HOSTS` setting in Django.
-
-10. **Final Deployment:**
-    - Push the changes to GitHub.
-    - Deploy again on Heroku, ensuring the `ALLOWED_HOSTS` change is included.
-
-11. **Automatic GitHub Deployment in Heroku:**
-    - Set up automatic deployment from GitHub in the Heroku dashboard for practical and convenient deployments.
-
-12. **Handling Static Files:**
-    - Later define environment variables for AWS serving the static and media files after CSV file in AWS for the s3bucket is created.
-
+1. Import the `forexcrypto-hub/fxcrypto-hub` GitHub repository into Vercel and deploy the `main` branch.
+2. Add the environment variables required by the app in the Vercel project settings. At minimum, configure `SECRET_KEY` and `DATABASE_URL` for Production (and Preview if used). Set `OPENROUTER_API_KEY` to enable the website chat assistant; set payment, email, and AWS credentials only when those integrations are enabled.
+3. Ensure `DATABASE_URL` points to a persistent PostgreSQL database accessible from Vercel. Run Django migrations against that database as part of deployment or through a controlled release step.
+4. Redeploy after changing environment variables. Check Vercel Function Runtime Logs for tracebacks if a request fails.
+5. Keep credentials in Vercel Environment Variables; do not commit secrets or `.env` files. The chat assistant limits conversation size and response length, and provides a retry action when a response fails. Its external free-model provider can still be unavailable or rate-limited; configure `OPENROUTER_API_KEY` in each deployment environment and do not rely on the assistant for time-critical or live-market information.
 
 ### Database Setup: 
-#### Steps to Create and Configure S3 Bucket for Django Project on Heroku:
+#### Optional: Configure an S3 Bucket for Static and Media Files:
 1. **Create an S3 Bucket:**
    - Log in to the [AWS Management Console](https://aws.amazon.com/).
    - Navigate to the S3 service.
@@ -684,12 +631,12 @@ Extensive testing practices were a cornerstone of my commitment to reliability a
      ```
 
 9. **Update AWS CORS Configuration (Optional but Recommended):**
-   - Add CORS rules to your S3 bucket to allow requests from your Heroku app.
+   - Add CORS rules to your S3 bucket to allow requests from the production site.
    - Edit the bucket CORS configuration:
      ```xml
      <CORSConfiguration>
          <CORSRule>
-             <AllowedOrigin>https://your-heroku-app.herokuapp.com</AllowedOrigin>
+             <AllowedOrigin>https://fxcrypto-hub.vercel.app</AllowedOrigin>
              <AllowedMethod>GET</AllowedMethod>
              <MaxAgeSeconds>3000</MaxAgeSeconds>
              <AllowedHeader>Authorization</AllowedHeader>
@@ -697,24 +644,17 @@ Extensive testing practices were a cornerstone of my commitment to reliability a
      </CORSConfiguration>
      ```
 
-10. **Update `ALLOWED_HOSTS` in Django Settings:**
-   - Add your Heroku app URL to the `ALLOWED_HOSTS` setting:
-     ```python
-     ALLOWED_HOSTS = ['your-heroku-app.herokuapp.com']
-     ```
-
-11. **Deploy Changes:**
-   - Deploy your Django project to Heroku with the updated settings.
-
-12. **Test the Deployment:**
-   - AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY need to be set in Heroku Config Vars.
-   - Visit your Heroku app and ensure static and media files are being served from the S3 bucket.
+10. **Configure Vercel Environment Variables:**
+   - Set `USE_AWS`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` in Vercel for each environment that should use the bucket.
+   - Keep AWS credentials private and grant the IAM user only the permissions the app requires.
+11. **Test the Deployment:**
+   - Redeploy on Vercel and verify static and media files load from the configured bucket.
 
 
 
 ### How to clone the repository
 
-- Go to the https://arp-25.github.io/tradeconnect/ repository on GitHub.
+- Go to the [THEE FOREX CRYPTO HUB repository](https://github.com/forexcrypto-hub/fxcrypto-hub) on GitHub.
 - Click the "Code" button to the right of the screen, click HTTPs and copy the link there.
 - Open a GitBash terminal and navigate to the directory where you want to locate the clone.
 - On the command line, type "git clone" then paste in the copied url and press the Enter key to begin the clone process.
@@ -749,7 +689,7 @@ Extensive testing practices were a cornerstone of my commitment to reliability a
 
 -   **__5 - Operational Plan__**
     - **Technology:**
-      - The subscriber will receive an email containing written analyses accompanied by pictures and/or videos. In the later stages of MarketMinds Analytics webpage development, a database for market analyses and a user interface (UI) for accessing them will be implemented.
+      - Members access structured Forex and crypto education, practical exercises, and market-learning resources through the website.
 
     - **Team:**
       - Market Analyst's and Software Developer's.
@@ -788,7 +728,7 @@ Extensive testing practices were a cornerstone of my commitment to reliability a
         Disallow: /login/
         Disallow: /register/
         Disallow: /admin/
-        Sitemap: https://marketminds-analytics-31d309061593.herokuapp.com/sitemap.xml
+        Sitemap: https://fxcrypto-hub.vercel.app/sitemap.xml
      ```
 
 ## Credits 

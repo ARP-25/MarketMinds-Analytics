@@ -1,34 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Not Found</title>
-    <style>
-        /* Your custom CSS styles go here */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f3f3f3;
-        }
-        .container {
-            text-align: center;
-            padding: 100px;
-        }
-        h1 {
-            font-size: 48px;
-            color: #ff5733;
-        }
-        p {
-            font-size: 18px;
-            color: #555;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Oops! Page Not Found</h1>
-        <p>The page you're looking for doesn't exist. Let's get you back on track:</p>
-        <a href="/" style="text-decoration: none; color: #ff5733;">Go to Homepage</a>
-    </div>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block content %}
+<main class="error-page container text-center">
+    <i class="fa-solid fa-circle-exclamation display-1" aria-hidden="true"></i>
+    <h1>Oops! Page Not Found</h1>
+    <p>The page you're looking for doesn't exist. Let's get you back on track.</p>
+    <a class="button-62 btn-edit mt-4" href="{% url 'home' %}">
+        <i class="fa-solid fa-backward-step mr-2" aria-hidden="true"></i>Go to Homepage
+    </a>
+</main>
+{% endblock %}
