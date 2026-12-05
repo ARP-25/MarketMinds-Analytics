@@ -30,7 +30,7 @@
 
         const themeColor = document.querySelector('meta[name="theme-color"]');
         if (themeColor) {
-            themeColor.content = theme === 'dark' ? '#151613' : '#f7f6f1';
+            themeColor.content = theme === 'dark' ? '#0b0d0b' : '#f5f4ef';
         }
 
         if (savePreference) {
@@ -133,7 +133,7 @@
     }
 
     function initializeThemeAndMotion() {
-        const preference = root.dataset.themePreference || 'system';
+        const preference = root.dataset.themePreference || 'dark';
         applyTheme(preference);
 
         const themeButton = document.getElementById('siteThemeToggle');
