@@ -8,31 +8,31 @@
 <style>
   .membership-page { padding: 72px 0 84px; background: var(--page-bg, transparent); }
   .membership-hero { max-width: 850px; margin: 0 auto 42px; text-align: center; }
-  .membership-eyebrow { color: #36b9e9; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+  .membership-eyebrow { color: #f5c928; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
   .membership-hero h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.08; margin: 14px 0; }
   .membership-hero p { max-width: 690px; margin: 0 auto; color: var(--text-secondary, #a8b0bd); font-size: 1.05rem; }
-  .membership-welcome { display: inline-flex; gap: 8px; align-items: center; margin-top: 22px; padding: 8px 14px; border: 1px solid rgba(54,185,233,.35); border-radius: 999px; color: #36b9e9; font-size: .88rem; }
+  .membership-welcome { display: inline-flex; gap: 8px; align-items: center; margin-top: 22px; padding: 8px 14px; border: 1px solid rgba(245,201,40,.38); border-radius: 999px; color: #f5c928; font-size: .88rem; }
   .membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 22px; align-items: stretch; }
-  .membership-card { display: flex; flex-direction: column; min-width: 0; padding: 25px; border: 1px solid rgba(130,150,175,.24); border-radius: 18px; background: rgba(22,31,45,.72); box-shadow: 0 16px 44px rgba(0,0,0,.13); }
+  .membership-card { display: flex; flex-direction: column; min-width: 0; padding: 25px; border: 1px solid rgba(245,201,40,.24); border-radius: 18px; background: linear-gradient(145deg,var(--surface-raised),var(--surface)); box-shadow: 0 16px 44px rgba(0,0,0,.13); }
   .membership-card.is-active { border-color: rgba(45,190,133,.65); }
   .membership-card h2 { margin: 0 0 10px; font-size: 1.45rem; font-weight: 800; }
-  .membership-card .plan-description { color: #aab5c4; min-height: 56px; }
-  .membership-price { margin: 18px 0; font-size: 2rem; font-weight: 800; color: #f6f8fb; }
+  .membership-card .plan-description { color: var(--text-secondary); min-height: 56px; }
+  .membership-price { margin: 18px 0; font-size: 2rem; font-weight: 800; color: var(--text-primary); }
   .membership-price small { font-size: .82rem; font-weight: 500; color: #aab5c4; }
   .membership-features { list-style: none; padding: 0; margin: 8px 0 24px; flex: 1; }
-  .membership-features li { display: flex; gap: 10px; margin: 0 0 11px; color: #d7dee8; }
-  .membership-features i { color: #36b9e9; margin-top: 4px; }
-  .membership-action { display: block; width: 100%; padding: 12px 16px; border: 0; border-radius: 9px; background: linear-gradient(110deg,#168bd0,#36b9e9); color: #fff; text-align: center; font-weight: 800; }
+  .membership-features li { display: flex; gap: 10px; margin: 0 0 11px; color: var(--text-primary); }
+  .membership-features i { color: #f5c928; margin-top: 4px; }
+  .membership-action { display: block; width: 100%; padding: 12px 16px; border: 0; border-radius: 9px; background: linear-gradient(110deg,#168bd0,#f5c928); color: #171307; text-align: center; font-weight: 800; }
   .membership-action:hover { color: #fff; text-decoration: none; filter: brightness(1.08); }
-  .membership-action.secondary { background: transparent; border: 1px solid rgba(54,185,233,.6); }
+  .membership-action.secondary { background: transparent; border: 1px solid rgba(245,201,40,.65); }
   .membership-status { display: inline-block; width: fit-content; margin-bottom: 14px; padding: 5px 10px; border-radius: 999px; background: rgba(45,190,133,.13); color: #52d6a0; font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
-  .membership-note { margin: 32px auto 0; max-width: 780px; color: #9ca8b8; text-align: center; font-size: .9rem; }
+  .membership-note { margin: 32px auto 0; max-width: 780px; color: var(--text-secondary); text-align: center; font-size: .9rem; }
   .membership-how { margin: 68px auto 0; max-width: 920px; }
   .membership-how h2,.membership-faq h2 { margin-bottom: 24px; text-align: center; font-weight: 800; }
-  .membership-step { height: 100%; padding: 20px; border: 1px solid rgba(130,150,175,.2); border-radius: 14px; background: rgba(22,31,45,.42); }
-  .membership-step strong { display: block; margin-bottom: 7px; color: #36b9e9; }
+  .membership-step { height: 100%; padding: 20px; border: 1px solid rgba(245,201,40,.18); border-radius: 14px; background: var(--surface); }
+  .membership-step strong { display: block; margin-bottom: 7px; color: #f5c928; }
   .membership-faq { max-width: 850px; margin: 58px auto 0; }
-  .membership-faq details { padding: 17px 0; border-bottom: 1px solid rgba(130,150,175,.22); }
+  .membership-faq details { padding: 17px 0; border-bottom: 1px solid rgba(245,201,40,.2); }
   .membership-faq summary { cursor: pointer; font-weight: 700; }
   .membership-faq p { margin: 10px 0 0; color: #aab5c4; }
   @media (max-width: 575px) { .membership-page { padding: 48px 0 60px; } .membership-card { padding: 21px; } }
