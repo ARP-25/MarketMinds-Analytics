@@ -163,8 +163,7 @@ Legend:
 
 
 ## Technical Details and Design
-### ERD-Diagram
-![titelimage](https://res.cloudinary.com/dbui0ebjv/image/upload/v1711296246/ERD_MMA_uncut_kyd9qi.png)
+The Django models cover user profiles, subscriptions, and platform financial metrics.
 
 ### Database Models
 #### UserProfile
@@ -563,7 +562,7 @@ The production site is hosted on Vercel at [fxcrypto-hub.vercel.app](https://fxc
 2. Add the environment variables required by the app in the Vercel project settings. At minimum, configure `SECRET_KEY` and `DATABASE_URL` for Production (and Preview if used). Set `OPENROUTER_API_KEY` to enable the website chat assistant; set payment, email, and AWS credentials only when those integrations are enabled.
 3. Ensure `DATABASE_URL` points to a persistent PostgreSQL database accessible from Vercel. Run Django migrations against that database as part of deployment or through a controlled release step.
 4. Redeploy after changing environment variables. Check Vercel Function Runtime Logs for tracebacks if a request fails.
-5. Keep credentials in Vercel Environment Variables; do not commit secrets or `.env` files. The chat assistant uses a free-model router and limits conversation size and response length; free model availability and rate limits may vary.
+5. Keep credentials in Vercel Environment Variables; do not commit secrets or `.env` files. The chat assistant limits conversation size and response length, and provides a retry action when a response fails. Its external free-model provider can still be unavailable or rate-limited; configure `OPENROUTER_API_KEY` in each deployment environment and do not rely on the assistant for time-critical or live-market information.
 
 ### Database Setup: 
 #### Optional: Configure an S3 Bucket for Static and Media Files:

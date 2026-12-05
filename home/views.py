@@ -20,12 +20,18 @@ CHAT_SYSTEM_PROMPT = (
     "include Forex and crypto education, a trading community, educational "
     "market insights, crypto research, and learning about peer-to-peer crypto. "
     "It was founded and is led by Kennedy Kioko. Help learners understand these "
-    "topics. Keep answers clear, practical, and concise. "
+    "topics. Think through the request carefully before answering, but never "
+    "reveal private chain-of-thought; give the conclusion and a concise "
+    "explanation instead. Use plain language and, when useful, a simple example "
+    "or a short, actionable learning exercise. Ask one focused clarifying "
+    "question when important context is missing. Do not invent course details, "
+    "prices, schedules, or current market facts. "
     "Provide general education only: do not give personalized financial, "
     "investment, or trading advice, tell users what to buy or sell, or promise "
     "profits. Explain uncertainty and risk, and encourage users to do their own "
     "research and practice in a demo environment. You do not have live market "
-    "prices. If a question is outside the course's scope, say so plainly."
+    "prices or breaking news. If a question is outside the course's scope, "
+    "say so plainly and offer a relevant educational alternative."
 )
 CHAT_MAX_MESSAGES = 12
 CHAT_MAX_MESSAGE_LENGTH = 2000
@@ -48,8 +54,12 @@ def chat_assistant(request):
     if content_length > 32000:
         return JsonResponse({'error': 'Your message is too large.'}, status=413)
 
+    request_body = request.body
+    if len(request_body) > 32000:
+        return JsonResponse({'error': 'Your message is too large.'}, status=413)
+
     try:
-        payload = json.loads(request.body)
+        payload = json.loads(request_body)
     except (json.JSONDecodeError, UnicodeDecodeError):
         return JsonResponse({'error': 'Invalid request.'}, status=400)
 
@@ -62,8 +72,9 @@ def chat_assistant(request):
 
     validated_messages = []
     total_length = 0
-    for message in messages:
-        if not isinstance(message, dict) or message.get('role') not in ('user', 'assistant'):
+    for index, message in enumerate(messages):
+        expected_role = 'user' if index % 2 == 0 else 'assistant'
+        if not isinstance(message, dict) or message.get('role') != expected_role:
             return JsonResponse({'error': 'Invalid conversation message.'}, status=400)
 
         content = message.get('content')
@@ -108,7 +119,8 @@ def chat_assistant(request):
             json={
                 'model': 'openrouter/free',
                 'messages': request_messages,
-                'max_tokens': 500,
+                'max_tokens': 600,
+                'temperature': 0.3,
                 'stream': False,
             },
             timeout=(5, 25),
@@ -137,7 +149,8 @@ def chat_assistant(request):
         )
 
     choices = response_data.get('choices') if isinstance(response_data, dict) else None
-    assistant_message = choices[0].get('message') if isinstance(choices, list) and choices else None
+    first_choice = choices[0] if isinstance(choices, list) and choices else None
+    assistant_message = first_choice.get('message') if isinstance(first_choice, dict) else None
     reply = assistant_message.get('content') if isinstance(assistant_message, dict) else None
     if not isinstance(reply, str) or not reply.strip():
         logger.warning("Chat assistant provider response did not contain a reply.")

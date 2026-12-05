@@ -22,6 +22,27 @@ class ChatAssistantTests(SimpleTestCase):
 
         self.assertEqual(response.status_code, 400)
 
+    def test_chat_rejects_non_alternating_conversation(self):
+        response = self.post_messages([
+            {'role': 'user', 'content': 'Explain leverage.'},
+            {'role': 'user', 'content': 'Explain risk.'},
+        ])
+
+        self.assertEqual(response.status_code, 400)
+
+    def test_chat_rejects_oversized_body_without_content_length(self):
+        request = RequestFactory().post(
+            '/api/chat/',
+            data=b' ' * 32001,
+            content_type='application/json',
+        )
+        request.META.pop('CONTENT_LENGTH', None)
+        from home.views import chat_assistant
+
+        response = chat_assistant(request)
+
+        self.assertEqual(response.status_code, 413)
+
     @patch.dict('os.environ', {'OPENROUTER_API_KEY': 'test-key'})
     @patch('home.views.requests.post')
     def test_chat_uses_server_configured_free_router(self, post_request):
@@ -58,3 +79,16 @@ class ChatAssistantTests(SimpleTestCase):
 
         self.assertEqual(response.status_code, 503)
         post_request.assert_not_called()
+
+    @patch.dict('os.environ', {'OPENROUTER_API_KEY': 'test-key'})
+    @patch('home.views.requests.post')
+    def test_chat_handles_malformed_provider_choice(self, post_request):
+        post_request.return_value = Mock(
+            ok=True,
+            json=Mock(return_value={'choices': [None]}),
+        )
+
+        response = self.post_messages([{'role': 'user', 'content': 'What is leverage?'}])
+
+        self.assertEqual(response.status_code, 502)
+        self.assertIn('error', response.json())

@@ -33,7 +33,7 @@ X_FRAME_OPTIONS = 'ALLOW-FROM https://ui.dev/amiresponsive'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['*', '8000-arp25-marketmindsanaly-f0kfoh7ork3.ws-eu107.gitpod.io', 'fxcrypto-hub.vercel.app']
+ALLOWED_HOSTS = ['*', 'fxcrypto-hub.vercel.app']
 CSRF_TRUSTED_ORIGINS = ['https://fxcrypto-hub.vercel.app']
 
 
@@ -43,7 +43,7 @@ CSRF_TRUSTED_ORIGINS = ['https://fxcrypto-hub.vercel.app']
 #EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 # Production
-EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND')
+EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND') or 'django.core.mail.backends.smtp.EmailBackend'
 
 EMAIL_HOST = os.environ.get('EMAIL_HOST')
 EMAIL_PORT = os.environ.get('EMAIL_PORT')

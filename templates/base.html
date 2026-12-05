@@ -327,15 +327,32 @@
       </button>
     </div>
 
-    <section class="assistant-panel" id="assistantPanel" aria-label="Chat with our AI assistant" hidden>
+    <section class="assistant-panel" id="assistantPanel" role="dialog" aria-modal="false"
+      aria-labelledby="assistantTitle" aria-describedby="assistantDescription" tabindex="-1" hidden>
       <div class="assistant-panel-header">
         <div>
-          <strong>AI assistant</strong>
-          <span>Ask about our course and learning programs</span>
+          <strong id="assistantTitle">Learning assistant</strong>
+          <span id="assistantDescription">Ask about Forex, crypto, and our learning programs.</span>
         </div>
-        <button class="assistant-close" type="button" id="closeAssistant" aria-label="Close assistant">
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
+        <div class="assistant-panel-actions">
+          <button class="assistant-action" type="button" id="assistantTheme" aria-label="Switch to light mode"
+            title="Switch to light mode">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          </button>
+          <button class="assistant-action" type="button" id="clearAssistant" aria-label="Clear conversation"
+            title="Clear conversation">
+            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+          </button>
+          <button class="assistant-action" type="button" id="closeAssistant" aria-label="Close assistant"
+            title="Close assistant">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="assistant-suggestions" id="assistantSuggestions" aria-label="Suggested questions">
+        <button type="button" class="assistant-suggestion">Explain Market Logics</button>
+        <button type="button" class="assistant-suggestion">How do I manage trading risk?</button>
+        <button type="button" class="assistant-suggestion">What does the course cover?</button>
       </div>
       <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions">
         <div class="assistant-message assistant-message-bot">Hi! I can help explain our Forex and crypto course, Market Logics, and learning programs. I can’t provide personal financial advice or live market prices.</div>
@@ -344,9 +361,12 @@
         {% csrf_token %}
         <label class="sr-only" for="assistantInput">Your message</label>
         <input id="assistantInput" name="message" type="text" maxlength="2000" autocomplete="off" placeholder="Type your question..." required>
-        <button type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        <button type="submit" aria-label="Send message" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
       </form>
-      <p class="assistant-disclaimer">Educational information only. Trading involves risk.</p>
+      <div class="assistant-footer">
+        <span id="assistantCharacterCount" aria-live="off">0 / 2000</span>
+        <p class="assistant-disclaimer">AI-processed messages: don’t share sensitive information. Education only; trading involves risk.</p>
+      </div>
     </section>
 
     <button class="contact-toggle" type="button" id="contactToggle" aria-expanded="false" aria-controls="contactOptions assistantPanel">
