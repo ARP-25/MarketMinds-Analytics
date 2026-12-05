@@ -34,14 +34,14 @@ def send_subscription_confirmation_email(user):
 
         email_body = (
             f"Dear {current_user.username},\n\n"
-            "Thank you for subscribing to our services at MarketMindsAnalytics. "
+            "Thank you for subscribing to our services at THEE FOREX CRYPTO HUB. "
             "We are excited to have you on board and look forward to contributing to your success.\n\n"
             "Below are the details of your active subscription(s):\n\n"
             f"{formatted_active_subscriptions}"
             "We are here to support you every step of the way. Should you have any questions or need assistance, "
             "feel free to contact us at any time.\n\n"
             "Best regards,\n"
-            "The MarketMindsAnalytics Team"
+            "THEE FOREX CRYPTO HUB Team"
         )
 
         send_mail(

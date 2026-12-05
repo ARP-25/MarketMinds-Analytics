@@ -1,18 +1,151 @@
+import json
+import logging
+import os
+
+import requests
 from django.shortcuts import render
-from subscription .models import SubscriptionPlan
-from marketminds_analytics import settings
-
-from django.core.mail import send_mail
-from django.http import HttpResponse
-from django.utils.dateformat import format
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
 
 
-# Create your views here.
+logger = logging.getLogger(__name__)
+
+CHAT_SYSTEM_PROMPT = (
+    "You are the educational assistant for THEE FOREX CRYPTO HUB. "
+    "The course's eight pillars are Forex theory, technical analysis, "
+    "fundamental analysis, trading psychology, developing a trading plan, "
+    "backtesting, demo account practice, and risk management with preparation "
+    "for live trading. The Market Logics framework combines trendlines, "
+    "imbalance (fair value gaps), and liquidity. The hub's learning programs "
+    "include Forex and crypto education, a trading community, educational "
+    "market insights, crypto research, and learning about peer-to-peer crypto. "
+    "It was founded and is led by Kennedy Kioko. Help learners understand these "
+    "topics. Keep answers clear, practical, and concise. "
+    "Provide general education only: do not give personalized financial, "
+    "investment, or trading advice, tell users what to buy or sell, or promise "
+    "profits. Explain uncertainty and risk, and encourage users to do their own "
+    "research and practice in a demo environment. You do not have live market "
+    "prices. If a question is outside the course's scope, say so plainly."
+)
+CHAT_MAX_MESSAGES = 12
+CHAT_MAX_MESSAGE_LENGTH = 2000
+CHAT_MAX_TOTAL_LENGTH = 12000
+
+
 def index(request):
     """
     A View to return index page
     """
     return render(request, 'home/index.html')
 
+
+@require_POST
+def chat_assistant(request):
+    try:
+        content_length = int(request.META.get('CONTENT_LENGTH') or 0)
+    except (TypeError, ValueError):
+        return JsonResponse({'error': 'Invalid request.'}, status=400)
+    if content_length > 32000:
+        return JsonResponse({'error': 'Your message is too large.'}, status=413)
+
+    try:
+        payload = json.loads(request.body)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({'error': 'Invalid request.'}, status=400)
+
+    if not isinstance(payload, dict):
+        return JsonResponse({'error': 'Invalid request.'}, status=400)
+
+    messages = payload.get('messages')
+    if not isinstance(messages, list) or not 1 <= len(messages) <= CHAT_MAX_MESSAGES:
+        return JsonResponse({'error': 'Please send a shorter conversation.'}, status=400)
+
+    validated_messages = []
+    total_length = 0
+    for message in messages:
+        if not isinstance(message, dict) or message.get('role') not in ('user', 'assistant'):
+            return JsonResponse({'error': 'Invalid conversation message.'}, status=400)
+
+        content = message.get('content')
+        if not isinstance(content, str):
+            return JsonResponse({'error': 'Invalid conversation message.'}, status=400)
+
+        content = content.strip()
+        if not content or len(content) > CHAT_MAX_MESSAGE_LENGTH:
+            return JsonResponse({'error': 'Each message must be between 1 and 2000 characters.'}, status=400)
+
+        total_length += len(content)
+        if total_length > CHAT_MAX_TOTAL_LENGTH:
+            return JsonResponse({'error': 'Your conversation is too long. Start a new chat.'}, status=400)
+
+        validated_messages.append({'role': message['role'], 'content': content})
+
+    if validated_messages[-1]['role'] != 'user':
+        return JsonResponse({'error': 'Please send a message to continue.'}, status=400)
+
+    api_key = os.environ.get('OPENROUTER_API_KEY', '').strip()
+    if not api_key:
+        logger.error("Chat assistant is unavailable because its API key is not configured.")
+        return JsonResponse(
+            {'error': 'The assistant is temporarily unavailable. Please try again later.'},
+            status=503,
+        )
+
+    request_messages = [
+        {'role': 'system', 'content': CHAT_SYSTEM_PROMPT},
+        *validated_messages,
+    ]
+
+    try:
+        response = requests.post(
+            'https://openrouter.ai/api/v1/chat/completions',
+            headers={
+                'Authorization': f'Bearer {api_key}',
+                'Content-Type': 'application/json',
+                'HTTP-Referer': 'https://fxcrypto-hub.vercel.app/',
+                'X-Title': 'THEE FOREX CRYPTO HUB',
+            },
+            json={
+                'model': 'openrouter/free',
+                'messages': request_messages,
+                'max_tokens': 500,
+                'stream': False,
+            },
+            timeout=(5, 25),
+        )
+    except requests.RequestException:
+        logger.exception("Chat assistant provider request failed.")
+        return JsonResponse(
+            {'error': 'The assistant could not respond right now. Please try again shortly.'},
+            status=502,
+        )
+
+    if not response.ok:
+        logger.warning("Chat assistant provider returned HTTP %s.", response.status_code)
+        return JsonResponse(
+            {'error': 'The assistant could not respond right now. Please try again shortly.'},
+            status=502,
+        )
+
+    try:
+        response_data = response.json()
+    except ValueError:
+        logger.warning("Chat assistant provider returned invalid JSON.")
+        return JsonResponse(
+            {'error': 'The assistant returned an invalid response. Please try again.'},
+            status=502,
+        )
+
+    choices = response_data.get('choices') if isinstance(response_data, dict) else None
+    assistant_message = choices[0].get('message') if isinstance(choices, list) and choices else None
+    reply = assistant_message.get('content') if isinstance(assistant_message, dict) else None
+    if not isinstance(reply, str) or not reply.strip():
+        logger.warning("Chat assistant provider response did not contain a reply.")
+        return JsonResponse(
+            {'error': 'The assistant returned an invalid response. Please try again.'},
+            status=502,
+        )
+
+    return JsonResponse({'reply': reply.strip()})
 
 

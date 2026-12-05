@@ -9,9 +9,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description"
-    content="MarketMinds Analytics offers professional market analyses and trading insights for successful traders. Gain profound insights into financial markets, maximize your trading success, and explore the world of Bitcoin, Forex, and Stocks. Subscribe today!">
+    content="THEE FOREX CRYPTO HUB offers practical Forex and crypto education, a structured trading course, and a community focused on disciplined learning.">
   <meta name="keywords"
-    content="Market analyses, Trading, Subscriptions, Trading insights, Financial markets, Successful trading, Bitcoin, Forex, Stocks">
+    content="THEE FOREX CRYPTO HUB, Forex course, crypto education, trading education, technical analysis, risk management">
   {% endblock %}
 
   {% block extra_meta %}
@@ -47,9 +47,9 @@
 
   {% block extra_js %}
   {% endblock %}
-  <link rel="icon" type="image/x-icon"
-    href="https://res.cloudinary.com/dbui0ebjv/image/upload/v1710761972/MarketMinds-Logo_gu9azl.png">
-  <title>MarketMinds Analytics {% block extra_title %}{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml"
+    href="{% static 'images/forex-crypto-hub.svg' %}">
+  <title>THEE FOREX CRYPTO HUB {% block extra_title %}{% endblock %}</title>
 </head>
 
 <body>
@@ -57,22 +57,25 @@
   <header class="container-fluid py-1 px-lg-5 sticky">
     <div class="row">
       <div class="offset col-6 offset-lg-0 col-lg-3 d-flex align-items-center justify-content-start">
-        <a href="{% url 'home' %}" aria-label="Home">
-          <span class="logo-1">MarketMinds</span>
-          <span class="logo-2">Analytics</span>
+        <a href="{% url 'home' %}" class="brand-lockup" aria-label="THEE FOREX CRYPTO HUB home">
+          <span class="brand-line-main">THEE FOREX</span>
+          <span class="brand-line-sub">CRYPTO HUB</span>
         </a>
       </div>
   
       <nav class="main-nav col-6">
         <div class="d-flex align-items-center justify-content-center">
-          <a href="{% url 'home' %}" class="nav-link nav-element" aria-label="Home">
-            <p class="nav-p">Home</p>
+          <a href="{% url 'home' %}#academy" class="nav-link nav-element" aria-label="Trading Academy">
+            <p class="nav-p">Academy</p>
           </a>
-          <a href="{% url 'trade_insights' %}" class="nav-link nav-element" aria-label="Trade Insights">
-            <p class="nav-p">Trade Insights</p>
+          <a href="{% url 'home' %}#market-logics" class="nav-link nav-element" aria-label="Market Logics strategy">
+            <p class="nav-p">Market Logics</p>
+          </a>
+          <a href="{% url 'home' %}#programs" class="nav-link nav-element" aria-label="Programs and services">
+            <p class="nav-p">Programs</p>
           </a>
           <a href="{% url 'get_started' %}" class="nav-link nav-element" aria-label="Get Started">
-            <p class="nav-p">Get Started</p>
+            <p class="nav-p">Join the Hub</p>
           </a>
         </div>
       </nav>
@@ -172,14 +175,17 @@
   
   <!-- Mobile Nav -->
   <nav class="mobile-nav">
-    <a href="{% url 'home' %}" class="nav-link nav-element">
-      <p class="nav-p">Home</p>
+    <a href="{% url 'home' %}#academy" class="nav-link nav-element">
+      <p class="nav-p">Academy</p>
     </a>
-    <a href="{% url 'trade_insights' %}" class="nav-link nav-element">
-      <p class="nav-p">Trade Insight</p>
+    <a href="{% url 'home' %}#market-logics" class="nav-link nav-element">
+      <p class="nav-p">Market Logics</p>
+    </a>
+    <a href="{% url 'home' %}#programs" class="nav-link nav-element">
+      <p class="nav-p">Programs</p>
     </a>
     <a href="{% url 'get_started' %}" class="nav-link nav-element">
-      <p class="nav-p">Get Started</p>
+      <p class="nav-p">Join the Hub</p>
     </a>
   </nav>
 
@@ -222,11 +228,11 @@
           </div>
           <div class="footer-logo">
             <a href="{% url 'home' %}" aria-label="Home" >
-              MarketMinds Analytics
+              THEE FOREX CRYPTO HUB
             </a>
           </div>
           <div class="footer-description text-secondary-custom">
-            Profitable Trades, Market Insights, Guaranteed Success
+            Practical Forex and crypto education built around discipline and risk awareness.
           </div>   
         </div>
       </div>
@@ -240,21 +246,21 @@
           </div>
           <div class="footer-logo">
             <a href="{% url 'get_started' %}" class="d-block">
-              Crypto
+              Crypto Academy
             </a>
             <a href="{% url 'get_started' %}" class="d-block">
-              Stocks
+              Trading Course
             </a>
             <a href="{% url 'get_started' %}" class="d-block">
-              Forex
+              Forex Academy
             </a>
             <hr class="custom-divider">
             <a href="{% url 'trade_insights' %}" class="d-block clear-both">
-              Trade Insights
+              Trading Insights
             </a>
           </div>
           <div class="footer-description text-secondary-custom">
-            Unleash the Power of Data-Driven Financial Insights
+            Learn the markets with structure, practice, and a clear process.
           </div>  
         </div>
       </div>
@@ -293,12 +299,12 @@
             FAQ<i class="fa-solid fa-comment pl-2"></i>
           </div> 
           <div class="faq-container">
-              <div class="faq-question d-flex justify-content-between ">What is MarketMinds Analytics?<i class="fa-solid fa-angle-down pl-2"></i></div>
-              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">MarketMinds Analytics is a platform offering comprehensive insights into crypto, stocks, and forex markets, equipped with state-of-the-art analytical tools.</div>
-              <div class="faq-question d-flex justify-content-between  mt-2">How can I trust the data provided?<i class="fa-solid fa-angle-down pl-2"></i></div>
-              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">Our data is sourced from reliable and reputable financial databases, ensuring accuracy and trustworthiness for your investment decisions.</div>
-              <div class="faq-question d-flex justify-content-between  mt-2">What makes MarketMinds Analytics unique?<i class="fa-solid fa-angle-down pl-2"></i></div>
-              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">Our platform uniquely combines real-time market data, expert insights, and advanced tools to provide a comprehensive solution for traders and investors of all levels.</div>
+              <div class="faq-question d-flex justify-content-between ">What is THEE FOREX CRYPTO HUB?<i class="fa-solid fa-angle-down pl-2"></i></div>
+              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">THEE FOREX CRYPTO HUB is a trading education community with structured Forex and crypto learning programs.</div>
+              <div class="faq-question d-flex justify-content-between  mt-2">Is this financial advice?<i class="fa-solid fa-angle-down pl-2"></i></div>
+              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">No. Materials are educational only and are not personalized investment advice or a promise of trading results.</div>
+              <div class="faq-question d-flex justify-content-between  mt-2">What is Market Logics?<i class="fa-solid fa-angle-down pl-2"></i></div>
+              <div class="faq-answer text-secondary-custom mb-3" style="display:none;">Market Logics is the course's structured approach to studying trendlines, imbalances, and liquidity while keeping risk in view.</div>
           </div>
           <div class="footer-description text-secondary-custom">
             Feel free to ask us anything via one of our Social Links
@@ -307,30 +313,49 @@
       </div>
     </div>
 
-    <!-- Footer Developed By -->
-    <div class="row mr-4 ml-4 mt-3 mb-5 developed-by text-secondary-custom">
-      <div class="developed-by-content">
-        <hr class="custom-footer-line">
-        <div class="clear-both ">
-          Developed by
-        </div>
-        <div>
-          <a href="https://github.com/ARP-25" target="_blank" rel="noopener">
-            <div class="d-flex justify-content-between footer-links">
-              <span class="text-secondary-custom">github.com/ARP-25/</span><i class="fa-brands fa-github text-secondary-custom"></i>
-            </div>
-          </a>
-          <a href="https://www.linkedin.com/in/angeloroccopucci/" target="_blank" rel="noopener">
-            <div class="d-flex justify-content-between footer-links">
-            <span class="text-secondary-custom">in/angeloroccopucci/</span><i class="fa-brands fa-linkedin text-secondary-custom"></i>
-            </div>
-          </a>
-        </div>
-      </div> 
-    </div>
-
   </footer>
 
+  <div class="contact-widget">
+    <div class="contact-options" id="contactOptions" hidden aria-hidden="true">
+      <a class="contact-option" href="https://wa.me/254742117222?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20THEE%20FOREX%20CRYPTO%20HUB." target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <span>WhatsApp</span>
+      </a>
+      <button class="contact-option" type="button" id="openAssistant">
+        <i class="fa-solid fa-robot" aria-hidden="true"></i>
+        <span>AI assistant</span>
+      </button>
+    </div>
+
+    <section class="assistant-panel" id="assistantPanel" aria-label="Chat with our AI assistant" hidden>
+      <div class="assistant-panel-header">
+        <div>
+          <strong>AI assistant</strong>
+          <span>Ask about our course and learning programs</span>
+        </div>
+        <button class="assistant-close" type="button" id="closeAssistant" aria-label="Close assistant">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="assistant-message assistant-message-bot">Hi! I can help explain our Forex and crypto course, Market Logics, and learning programs. I can’t provide personal financial advice or live market prices.</div>
+      </div>
+      <form class="assistant-form" id="assistantForm" action="{% url 'chat_assistant' %}" method="post">
+        {% csrf_token %}
+        <label class="sr-only" for="assistantInput">Your message</label>
+        <input id="assistantInput" name="message" type="text" maxlength="2000" autocomplete="off" placeholder="Type your question..." required>
+        <button type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+      </form>
+      <p class="assistant-disclaimer">Educational information only. Trading involves risk.</p>
+    </section>
+
+    <button class="contact-toggle" type="button" id="contactToggle" aria-expanded="false" aria-controls="contactOptions assistantPanel">
+      <i class="fa-solid fa-comments" aria-hidden="true"></i>
+      <span>Chat with us</span>
+    </button>
+  </div>
+
+  <script src="{% static 'js/contact-chat.js' %}"></script>
 
   {% block postloadjs %}
   {{ block.super }}

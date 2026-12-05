@@ -8,96 +8,149 @@
 
 {% block content %}
 
-<!-- Landing Image -->
-<div class="hero-container text-center">
-    <h1 class="d-block slide-from-left landing-text-1 p-2 display-3"><strong class="text-secondary-custom animated-text">Your
-            ticket
-            to</strong></h1>
-    <div class="container d-flex justify-content-center">
-        <div>
-        <h2 class="d-block slide-from-right landing-text-2 p-2">Profitable<strong
-                class="theme-color"> Trades</strong></h2>
-        <h2 class="d-block slide-from-right landing-text-2 p-2">Market<strong
-                class="theme-color"> Insights</strong></h2>
-        <h2 class="d-block slide-from-right landing-text-2 p-2">Guaranteed<strong
-                class="theme-color"> Success</strong></h2>
+<section class="academy-hero text-center">
+    <div class="academy-hero-content">
+        <p class="academy-eyebrow">THEE FOREX CRYPTO HUB</p>
+        <h1>Build your trading knowledge.<br><span>Trade with a plan.</span></h1>
+        <p class="academy-hero-copy">Practical Forex and crypto education for learners who want to understand the markets, develop a process, and make their own informed decisions.</p>
+        <div class="academy-actions">
+            <a href="#academy" class="button-62 btn-start">Explore the course</a>
+            <a href="{% url 'get_started' %}" class="academy-secondary-link">Explore membership <i class="fa-solid fa-arrow-right"></i></a>
         </div>
+        <p class="academy-hero-note">Learn at your pace. Practice before risking capital. No outcome is guaranteed.</p>
     </div>
-    <div class="text-center p-2 pt-4 pb-5">
-        <a href="{% url 'get_started' %}" class="button-62 btn-start slide-from-left">Get Started</a>
-    </div>
+</section>
 
-    <a href="#">
-    <div class="arrow-container">
-        <div class="arrow" id="arrow1"></div>
-        <div class="arrow" id="arrow2"></div>
-        <div class="arrow" id="arrow3"></div>
+<section class="academy-section academy-intro" id="academy">
+    <div class="container">
+        <div class="academy-section-heading">
+            <p class="academy-eyebrow">START WITH THE FOUNDATIONS</p>
+            <h2>A clear path from the basics to a trading process of your own.</h2>
+            <p>Move beyond scattered tips. Study how markets work, learn to read price action, and build habits around preparation, practice, and risk awareness.</p>
+        </div>
+        <div class="row academy-pillars">
+            <div class="col-12 col-md-6 col-lg-3">
+                <article class="academy-card">
+                    <span class="academy-card-number">01</span>
+                    <h3>Understand</h3>
+                    <p>Learn Forex and crypto fundamentals, market structure, instruments, and the language traders use.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <article class="academy-card">
+                    <span class="academy-card-number">02</span>
+                    <h3>Analyse</h3>
+                    <p>Study technical and fundamental analysis to interpret market context rather than chase every move.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <article class="academy-card">
+                    <span class="academy-card-number">03</span>
+                    <h3>Practice</h3>
+                    <p>Develop and backtest your ideas, then practice them in a demo environment before considering live trading.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <article class="academy-card">
+                    <span class="academy-card-number">04</span>
+                    <h3>Manage risk</h3>
+                    <p>Build a written plan, understand position risk, and learn to approach decisions with discipline.</p>
+                </article>
+            </div>
+        </div>
     </div>
-    </a>
-</div>
+</section>
 
-<!-- Expertise Section -->
-<div class="container-fluid mb-5" id="expertise">
-    <div class="row">
-        <div class="col-10 col-md-4 offset-1 service-img align-self-stretch"></div>
-        <div class="col-10 col-md-6 offset-1 offset-md-0 container-2">
-            <div class="top">
-                <h2 class="text-secondary-custom display-4">Our Services</h2>
-            </div>
-            <div class="middle">
-                <h2 class="display-4 mb-4 h2-exp">Your Partner for <strong>Profitable Trading</strong></h2>
-            </div>
-            <div class="bottom">
-                <h3 class="text-secondary-custom h3-exp">
-                    Navigate the dynamic <strong class="text-white">crypto</strong> landscape, seize opportunities in
-                    the <strong class="text-white">stock market</strong>,
-                    and conquer the intricate <strong class="text-white">forex</strong> terrain. Our <strong
-                        class="text-white">expert analysis</strong> ensures your trades are powered by informed
-                    decisions. Join us to transform market insights into <strong class="text-white">profitable
-                        trades</strong> across diverse assets.
-                </h3>
-            </div>
+<section class="academy-section academy-course-section">
+    <div class="container">
+        <div class="academy-section-heading">
+            <p class="academy-eyebrow">THE TRADING COURSE</p>
+            <h2>Eight pillars. One stronger foundation.</h2>
+            <p>Work through the course in sequence, from essential market knowledge to responsible preparation for live markets.</p>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-3"><div class="academy-course-item"><span>01</span><h3>Forex theory</h3><p>Currency pairs, sessions, brokers, orders, spreads, pips, leverage, and margin.</p></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="academy-course-item"><span>02</span><h3>Technical analysis</h3><p>Candlesticks, trends, support and resistance, chart patterns, entries, and exits.</p></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="academy-course-item"><span>03</span><h3>Fundamental analysis</h3><p>Explore economic events and broader factors that can influence markets.</p></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="academy-course-item"><span>04</span><h3>Trading psychology</h3><p>Recognise emotional pressure and build steadier decision-making habits.</p></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="academy-course-item"><span>05</span><h3>Your trading plan</h3><p>Define your approach, preparation routine, rules, and review process.</p></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="academy-course-item"><span>06</span><h3>Backtesting</h3><p>Review historical examples to examine how consistently your rules behave.</p></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="academy-course-item"><span>07</span><h3>Demo practice</h3><p>Practice execution and trade management without putting live capital at risk.</p></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="academy-course-item"><span>08</span><h3>Risk and live markets</h3><p>Understand risk controls and the additional care required before live trading.</p></div></div>
         </div>
     </div>
-</div>
+</section>
 
-<!-- Credentials Section -->
-<div class="container-fluid">
-    <div class="row cred-div">
-        <div class="col-10 col-md-2 offset-1 text-center">
-            <h2 class="font-weight-bold">98%</h2>
-            <h3 class="text-secondary-custom">Satisfied Clients</h3>
+<section class="academy-section" id="market-logics">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-5 academy-strategy-intro">
+                <p class="academy-eyebrow">A STRUCTURED WAY TO READ PRICE</p>
+                <h2>Meet the Market Logics Strategy.</h2>
+                <p>A framework taught by Kennedy Kioko that brings three chart concepts into one learning process. It is an educational framework, not a promise of results.</p>
+            </div>
+            <div class="col-12 col-lg-7">
+                <div class="academy-logic-list">
+                    <article><span>01</span><div><h3>Trendlines</h3><p>Study direction, swings, and the structure price is forming.</p></div></article>
+                    <article><span>02</span><div><h3>Imbalance</h3><p>Learn to identify fair value gaps and areas of price inefficiency.</p></div></article>
+                    <article><span>03</span><div><h3>Liquidity</h3><p>Explore how traders map areas around prior highs and lows and plan scenarios.</p></div></article>
+                </div>
+            </div>
         </div>
-        <div class="col-10 col-md-2 offset-768-1 text-center">
-            <h2 class="font-weight-bold">8+</h2>
-            <h3 class="text-secondary-custom">Years Of Experience</h3>
+        <p class="academy-process"><strong>Study the context</strong><i class="fa-solid fa-arrow-right"></i><strong>Build a scenario</strong><i class="fa-solid fa-arrow-right"></i><strong>Define risk</strong></p>
+    </div>
+</section>
+
+<section class="academy-section academy-programs-section" id="programs">
+    <div class="container">
+        <div class="academy-section-heading">
+            <p class="academy-eyebrow">LEARN, PRACTICE, CONNECT</p>
+            <h2>More ways to grow your market knowledge.</h2>
+            <p>Explore educational programs and community resources designed to support informed, independent learning.</p>
         </div>
-        <div class="col-10 col-md-2 offset-768-1 text-center">
-            <h2 class="font-weight-bold">1880+</h2>
-            <h3 class="text-secondary-custom">Traders using MarketMinds</h3>
-        </div>
-        <div class="col-10 col-md-2 offset-768-1 text-center">
-            <h2 class="font-weight-bold">17%</h2>
-            <h3 class="text-secondary-custom">Average R.O.I</h3>
-        </div>
-        <div class="col-10 col-md-2 offset-768-1 text-center">
-            <h2 class="font-weight-bold">5300+</h2>
-            <h3 class="text-secondary-custom">Successful Trades</h3>
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-4"><article class="academy-program-card"><i class="fa-solid fa-chart-line"></i><h3>Forex Academy</h3><p>Structured Forex lessons, from currency-market basics to technical analysis and practice.</p></article></div>
+            <div class="col-12 col-md-6 col-lg-4"><article class="academy-program-card"><i class="fa-brands fa-bitcoin"></i><h3>Crypto Academy</h3><p>Learn about crypto markets, digital assets, and the risks involved in this volatile space.</p></article></div>
+            <div class="col-12 col-md-6 col-lg-4"><article class="academy-program-card"><i class="fa-solid fa-people-group"></i><h3>Trading community</h3><p>Share learning, questions, and market perspectives with other members.</p></article></div>
+            <div class="col-12 col-md-6 col-lg-4"><article class="academy-program-card"><i class="fa-solid fa-signal"></i><h3>Market insights</h3><p>Review educational market scenarios and signals as examples—not instructions to trade.</p></article></div>
+            <div class="col-12 col-md-6 col-lg-4"><article class="academy-program-card"><i class="fa-solid fa-magnifying-glass-chart"></i><h3>Coin research</h3><p>Explore crypto-asset research prompts and learn to do your own due diligence.</p></article></div>
+            <div class="col-12 col-md-6 col-lg-4"><article class="academy-program-card"><i class="fa-solid fa-arrows-left-right"></i><h3>Crypto P2P services</h3><p>Learn about peer-to-peer crypto transactions and take care to verify counterparties and terms.</p></article></div>
         </div>
     </div>
-</div>
+</section>
+
+<section class="academy-section academy-founder-section">
+    <div class="container">
+        <div class="academy-founder-card">
+            <div class="academy-founder-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+                <p class="academy-eyebrow">FOUNDED IN 2022</p>
+                <h2>Learn with a practical, independent mindset.</h2>
+                <p>THEE FOREX CRYPTO HUB was founded and is led by Kennedy Kioko, a Forex and crypto trader. The program is built to help learners develop their own understanding, practice their ideas, and take responsibility for their decisions.</p>
+                <a href="{% url 'get_started' %}" class="button-62 btn-start">Explore membership</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="academy-disclaimer" aria-label="Trading risk disclaimer">
+    <div class="container">
+        <h2>Important risk notice</h2>
+        <p>All course materials, market insights, signals, and coin discussions are for educational and informational purposes only. They are not personalized financial or investment advice, and no profit or outcome is guaranteed. Forex, CFDs, and cryptocurrencies involve substantial risk, including the possible loss of all capital. Learn, do your own research, and consider seeking independent professional advice before making financial decisions.</p>
+    </div>
+</section>
 
 <!-- FB Mailchimp Section -->
 <section class="d-flex justify-content-center mb-4">
     <div class="fb-mailchimp container-mailchimp bg-color-secondary">
         <div class="container">
-            <h2 class="text-center"><strong>Stay in Touch</strong></h2>
+            <h2 class="text-center"><strong>Stay connected to the Hub</strong></h2>
             <div class="white-line-small mx-auto mb-4"></div>
             <div class="row p-3">
                 <!-- Socials -->
                 <div class="fb col-12 col-md-6 pl-md-3 pb-5 pb-md-0">
                     <h2 class=""><strong>Social</strong></h2>
-                    <p class="text-secondary-custom">Keep up to date with all our latest offers</p>
+                    <p class="text-secondary-custom">Follow the community and get updates on new learning resources.</p>
                     <div class="">
                         <a href="https://www.facebook.com/profile.php?id=61555685786785" target="_blank" rel="noopener"
                             aria-label="Facebook Link">
