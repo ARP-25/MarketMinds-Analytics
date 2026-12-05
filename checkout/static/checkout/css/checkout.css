@@ -3,10 +3,11 @@
   box-sizing: border-box;
   height: 40px;
   padding: 10px 12px;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-subtle);
   border-radius: 0px;
-  background-color: white;
-  box-shadow: 0 1px 3px 0 #e6ebf1;
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--text-primary) 12%, transparent);
   -webkit-transition: box-shadow 150ms ease;
   transition: box-shadow 150ms ease;
 }
@@ -14,15 +15,16 @@
 .StripeElement--focus,
 .stripe-style-input:focus,
 .stripe-style-input:active {
-  box-shadow: 0 1px 3px 0 #cfd7df;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .StripeElement--webkit-autofill {
-  background-color: #fefde5 !important;
+  background-color: var(--surface-soft) !important;
 }
 
 .stripe-style-input::placeholder {
-    color: #aab7c4;
+    color: var(--text-muted);
 }
 
 .fieldset-label {
@@ -32,8 +34,8 @@
 
 #payment-form .form-control,
 #card-element {
-    color: #000;
-    border: 1px solid #000;
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
 }
 
 #loading-overlay {
@@ -60,11 +62,6 @@
   padding-left: 15px;
 }
 .already-subscribed-container {
-  background: #2a9d8f;
+  background: var(--accent);
   border-radius: 4px;
-}
-
-a {
-  text-decoration: none;
-  color: blue;
 }

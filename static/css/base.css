@@ -181,7 +181,7 @@ dd {
     color: #adb5bd;
 }
 .orange-line {
-    background: #fca311;
+    background: var(--accent);
     height: 2px;
     margin: 10px;
 }
@@ -391,7 +391,7 @@ button a:hover {
     background: #22231f;
 }
 .special-offer {
-    border: solid 3px #fca311;
+    border: solid 3px var(--accent);
 }
 .min-height-1050 {
     min-height: 1050px;
@@ -628,11 +628,11 @@ li.page-item .page-link:hover {
     min-width: 150px;
     height: 38px;
     border-radius: 19px!important;
-    background: linear-gradient(to bottom right, #bdc9a7, #6f805f)!important;
+    background: var(--accent);
 }
 .btn-mailchimp:hover {
-    background: linear-gradient(to bottom right, #bdc9a7, #6f805f);
-    color: whitesmoke!important;
+    background: var(--accent-strong);
+    color: var(--accent-ink)!important;
 }
 
 .button-62 {
@@ -753,10 +753,11 @@ a.button-62:hover {
     box-sizing: border-box;
     height: 40px;
     padding: 10px 12px;
-    border: 1px solid transparent;
+    border: 1px solid var(--border-subtle);
     border-radius: 0px;
-    background-color: white;
-    box-shadow: 0 1px 3px 0 #e6ebf1;
+    background-color: var(--surface-raised);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--text-primary) 12%, transparent);
     -webkit-transition: box-shadow 150ms ease;
     transition: box-shadow 150ms ease;
 }
@@ -764,15 +765,16 @@ a.button-62:hover {
 .StripeElement--focus,
 .stripe-style-input:focus,
 .stripe-style-input:active {
-    box-shadow: 0 1px 3px 0 #cfd7df;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .StripeElement--webkit-autofill {
-    background-color: #fefde5 !important;
+    background-color: var(--surface-soft) !important;
 }
 
 .stripe-style-input::placeholder {
-    color: #aab7c4;
+    color: var(--text-muted);
 }
 
 .fieldset-label {
@@ -782,8 +784,8 @@ a.button-62:hover {
 
 #payment-form .form-control,
 #card-element {
-    color: #000;
-    border: 1px solid #000;
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
 }
 
 .a-inherit,
@@ -837,7 +839,7 @@ a.button-62:hover {
     transform: translateX(110%); 
 }
 .btn-toast {
-    background: #fca311 !important;
+    background: var(--accent);
     border-radius: 5px !important;
     font-size: 90%;
     width: 30%;
@@ -1455,7 +1457,7 @@ a.button-62:hover {
     margin-top: 66px;
 }
 .tv-site-widget--bg_none, html.theme-dark .tv-site-widget--bg_none {
-    background-color: whitesmoke!important;
+    background-color: var(--surface)!important;
   }
 
 /* Products */
@@ -2639,6 +2641,9 @@ li.menu-item {
     --accent: #a3b18a;
     --accent-strong: #bdc9a7;
     --accent-ink: #171815;
+    --danger: #b94a48;
+    --danger-strong: #963c39;
+    --danger-ink: #fff;
     --link-color: #d7ddc9;
     --header-bg: rgba(21, 22, 19, 0.78);
     --card-shadow: 0 16px 42px rgba(0, 0, 0, 0.2);
@@ -2656,6 +2661,9 @@ html[data-theme="light"] {
     --accent: #667653;
     --accent-strong: #4f603e;
     --accent-ink: #fff;
+    --danger: #b42318;
+    --danger-strong: #912018;
+    --danger-ink: #fff;
     --link-color: #46583a;
     --header-bg: rgba(247, 246, 241, 0.84);
     --card-shadow: 0 16px 42px rgba(41, 43, 32, 0.08);
@@ -2744,6 +2752,59 @@ html[data-theme] body :where(.button-62, .btn-mailchimp, .platform-button-primar
     color: var(--accent-ink) !important;
     transform: translateY(-1px);
 }
+html[data-theme] body .button-62.btn-delete {
+    background: var(--danger);
+    color: var(--danger-ink) !important;
+}
+html[data-theme] body .button-62.btn-delete:hover,
+html[data-theme] body .button-62.btn-delete:focus-visible {
+    background: var(--danger-strong);
+    color: var(--danger-ink) !important;
+}
+html[data-theme] body .confirmRenewForm .button-62.btn-delete {
+    background: var(--accent);
+    color: var(--accent-ink) !important;
+}
+html[data-theme] body .confirmRenewForm .button-62.btn-delete:hover,
+html[data-theme] body .confirmRenewForm .button-62.btn-delete:focus-visible {
+    background: var(--accent-strong);
+    color: var(--accent-ink) !important;
+}
+html[data-theme] body :where(.btn-delete-small, .cancelSubscriptionBtn) {
+    background: var(--danger);
+    color: var(--danger-ink);
+}
+html[data-theme] body :where(.btn-delete-small, .cancelSubscriptionBtn):hover,
+html[data-theme] body :where(.btn-delete-small, .cancelSubscriptionBtn):focus-visible {
+    background: var(--danger-strong);
+    color: var(--danger-ink);
+}
+html[data-theme] body #closeCancelBtn {
+    background: var(--danger);
+    color: var(--danger-ink);
+}
+html[data-theme] body #confirmCancelBtn {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+html[data-theme] body :where(.orange-line) {
+    background: var(--accent);
+}
+html[data-theme] body :where(.special-offer) {
+    border-color: var(--accent);
+}
+html[data-theme] body .error-page {
+    min-height: 48vh;
+    padding-bottom: 4rem;
+    padding-top: clamp(72px, 12vh, 140px);
+    color: var(--text-primary);
+}
+html[data-theme] body .error-page > i {
+    color: var(--accent);
+}
+html[data-theme] body .error-page p {
+    color: var(--text-secondary);
+}
 html[data-theme] body :where(.platform-button-secondary, .assistant-suggestion, .assistant-action, .theme-toggle) {
     color: var(--text-primary) !important;
 }
@@ -2809,13 +2870,16 @@ html[data-theme] body :where(.text-white, h2.text-info, .nav-p) {
 html[data-theme] body :where(.white-line, .white-line-small, .hr) {
     background-color: var(--border-subtle);
 }
+html[data-theme] body :where(.hr-secondary, .category) {
+    border-color: var(--border-subtle);
+}
 html[data-theme] body :where(.footer-bottom, .footer-bottom-links a, .footer-fontawesome) {
     color: var(--text-secondary);
 }
 html[data-theme] body :where(.footer-element-content::before) {
     background: linear-gradient(to top, var(--page-bg), var(--surface));
 }
-html[data-theme] body :where(.already-subscribed a, .text-info[style*="color:blue"]) {
+html[data-theme] body :where(.already-subscribed a) {
     color: var(--accent-strong) !important;
 }
 html[data-theme] body :where(.hamburger .bar, .hamburger::before, .hamburger::after) {
@@ -2843,6 +2907,10 @@ html[data-theme] body #card-element {
     background-color: var(--surface-raised);
     border-color: var(--border-subtle);
     color: var(--text-primary);
+}
+html[data-theme] body :where(.already-subscribed-container) {
+    background: var(--accent);
+    color: var(--accent-ink);
 }
 html[data-theme] body .btn-mailchimp[style] {
     color: var(--accent-ink) !important;
