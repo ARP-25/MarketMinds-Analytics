@@ -9,6 +9,7 @@ class CommunityHubSettings(models.Model):
     discord_joining_fee = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     discord_fee_currency = models.CharField(max_length=8, default='KES')
     tiktok_url = models.URLField(blank=True)
+    facebook_url = models.URLField(blank=True, help_text='Paste the official Facebook page URL shown on the poster.')
     broker_name = models.CharField(max_length=120, blank=True)
     broker_url = models.URLField(blank=True)
     broker_disclosure = models.TextField(blank=True)
