@@ -3304,3 +3304,27 @@ html[data-theme] body :where(.academy-section[id], #about, #risk-notice, #faq) {
         transition-duration: 0.01ms !important;
     }
 }
+/* Poster-aligned program and offer cards */
+.academy-offers-section { background: var(--surface, #191a17); }
+.academy-offer-card {
+    background: var(--surface-raised, #22231f);
+    border: 1px solid color-mix(in srgb, var(--accent, #f4d21c) 38%, transparent);
+    border-radius: 16px;
+    box-shadow: 0 12px 34px rgba(0,0,0,.16);
+    color: var(--text-primary, #f7f7f2);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+}
+.academy-offer-kicker { color: var(--accent, #f4d21c); font-size: .76rem; font-weight: 800; letter-spacing: .11em; }
+.academy-offer-card h3 { font-size: 1.25rem; font-weight: 800; margin: 0; }
+.academy-offer-card p, .academy-offer-card li { color: var(--text-secondary, #b8bdc5); line-height: 1.6; }
+.academy-offer-card ul { margin: 0; padding-left: 20px; }
+.academy-offer-price { color: var(--accent, #f4d21c); font-size: 1.8rem; font-weight: 900; }
+.academy-offer-price small { color: var(--text-secondary, #b8bdc5); display: block; font-size: .78rem; font-weight: 600; }
+.academy-offer-card .button-62 { margin-top: auto; text-align: center; }
+.academy-offer-disclaimer { color: var(--text-secondary, #b8bdc5); font-size: .88rem; line-height: 1.65; margin: 26px auto 0; max-width: 980px; text-align: center; }
+.academy-social-links { align-items: center; display: flex; flex-wrap: wrap; gap: 16px; }
+.academy-social-links .social-icon { align-items: center; color: var(--text-primary, #f7f7f2); display: inline-flex; flex-direction: column; font-size: .8rem; gap: 4px; text-decoration: none; }
+.academy-social-links a:hover { color: var(--accent, #f4d21c); }
