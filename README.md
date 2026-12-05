@@ -564,7 +564,7 @@ The production site is hosted on Vercel at [fxcrypto-hub.vercel.app](https://fxc
 
 1. Import the `forexcrypto-hub/fxcrypto-hub` GitHub repository into Vercel and deploy the `main` branch.
 2. Add the environment variables required by the app in the Vercel project settings. At minimum, configure `SECRET_KEY` and `DATABASE_URL` for Production (and Preview if used). Set `OPENROUTER_API_KEY` to enable the website chat assistant; set payment, email, and AWS credentials only when those integrations are enabled.
-3. Ensure `DATABASE_URL` points to a persistent PostgreSQL database accessible from Vercel. Run Django migrations against that database as part of deployment or through a controlled release step.
+3. Ensure `DATABASE_URL` points to a persistent PostgreSQL database accessible from Vercel. Vercel's production build runs `python build.py` to apply pending Django migrations before deployment; preview builds skip production migrations.
 4. Redeploy after changing environment variables. Check Vercel Function Runtime Logs for tracebacks if a request fails.
 5. Keep credentials in Vercel Environment Variables; do not commit secrets or `.env` files. The chat assistant limits conversation size and response length, and provides a retry action when a response fails. Its external free-model provider can still be unavailable or rate-limited; configure `OPENROUTER_API_KEY` in each deployment environment and do not rely on the assistant for time-critical or live-market information.
 
