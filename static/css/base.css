@@ -3399,3 +3399,262 @@ html[data-theme] body :where(input,select,textarea,.form-control) {
         transform: translateY(-3px);
     }
 }
+
+
+/* =========================================================
+   Responsive production layout hardening
+   Prevent fixed-width controls and content from overflowing.
+   ========================================================= */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+body {
+    background-color: var(--page-bg) !important;
+    color: var(--text-primary) !important;
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+img, picture, video, canvas, iframe, svg {
+    max-width: 100%;
+}
+.container, .container-fluid, .container-big,
+.site-header-inner, .academy-hero-content, .platforms-page,
+.platform-detail-page {
+    min-width: 0;
+    max-width: 100%;
+}
+.row, [class*="col-"] {
+    min-width: 0;
+}
+p, li, h1, h2, h3, h4, h5, h6, a, button {
+    overflow-wrap: break-word;
+}
+button, input, select, textarea {
+    max-width: 100%;
+}
+
+/* Consistent site surfaces and readable contrast */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body main,
+html[data-theme="dark"] body .academy-section,
+html[data-theme="dark"] body .platforms-page,
+html[data-theme="dark"] body .platform-detail-page {
+    color: var(--text-primary);
+}
+html[data-theme="dark"] body .academy-intro,
+html[data-theme="dark"] body .academy-programs-section,
+html[data-theme="dark"] body .academy-course-section,
+html[data-theme="dark"] body .academy-offers-section {
+    background: var(--page-bg);
+}
+html[data-theme="dark"] body .academy-section:nth-of-type(even) {
+    background: var(--surface);
+}
+html[data-theme] body :where(.academy-section-heading > p:last-child,
+.academy-strategy-intro > p:not(.academy-eyebrow),
+.academy-founder-card > div:last-child > p:not(.academy-eyebrow),
+.academy-hero-copy,.academy-hero-note,.academy-offer-disclaimer,
+.platforms-intro > .container > p:not(.academy-eyebrow),
+.platform-detail-summary,.platform-setup li p) {
+    color: var(--text-secondary) !important;
+}
+
+/* Hero: responsive height, safe text width and properly framed artwork */
+.academy-hero {
+    background-position: center center;
+    background-size: cover;
+    min-height: clamp(590px, 82svh, 820px);
+    padding: clamp(118px, 15vh, 166px) clamp(18px, 5vw, 64px) clamp(76px, 10vh, 112px);
+    width: 100%;
+}
+.academy-hero-content {
+    max-width: min(900px, 100%);
+    width: 100%;
+}
+.academy-hero h1 {
+    font-size: clamp(2.35rem, 6vw, 5rem);
+    overflow-wrap: normal;
+    text-wrap: balance;
+}
+.academy-hero-copy {
+    max-width: min(720px, 100%);
+    text-wrap: pretty;
+}
+.academy-actions {
+    gap: 12px 22px;
+}
+.academy-hero .button-62,
+.academy-hero .btn-start {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Offer cards: stop long CTA labels forcing the entire page wider */
+.academy-offers-section .row > [class*="col-"] {
+    display: flex;
+}
+.academy-offer-card {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.academy-offer-card .button-62,
+.academy-offer-card .btn-start {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    line-height: 1.35;
+    margin-top: auto;
+    max-width: 100%;
+    min-height: 52px;
+    padding: 12px 16px !important;
+    text-align: center;
+    white-space: normal !important;
+    width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    font-size: clamp(.92rem, 1.15vw, 1.05rem);
+}
+.button-62 {
+    max-width: 100%;
+    white-space: normal;
+}
+.btn-start {
+    padding: 12px clamp(16px, 2vw, 30px) !important;
+    line-height: 1.35;
+    white-space: normal;
+}
+.academy-offer-card h3 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+.academy-offer-card p,
+.academy-offer-card li {
+    overflow-wrap: anywhere;
+}
+
+/* Platform directory and all card collections */
+.platform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.platform-card,
+.academy-card,
+.academy-course-item,
+.academy-program-card,
+.academy-founder-card,
+.membership-card {
+    min-width: 0;
+    max-width: 100%;
+}
+.platform-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.platform-button {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+    white-space: normal;
+}
+
+/* Header adapts before its navigation can collide */
+@media (max-width: 1100px) {
+    .site-header-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        min-height: 66px;
+    }
+    .site-header .main-nav {
+        display: none !important;
+    }
+    .site-header-actions {
+        gap: 4px;
+    }
+    .hamburger {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .mobile-nav {
+        height: calc(100vh - 66px);
+        height: calc(100dvh - 66px);
+        top: 66px;
+    }
+}
+@media (min-width: 1101px) {
+    .mobile-nav { display: none !important; }
+}
+@media (max-width: 767px) {
+    .academy-section {
+        padding: 60px 0;
+    }
+    .academy-hero {
+        min-height: 620px;
+        min-height: max(620px, 82svh);
+        padding: 116px 18px 76px;
+        background-position: 58% center;
+    }
+    .academy-hero h1 {
+        font-size: clamp(2.2rem, 10vw, 3.4rem);
+        line-height: 1.08;
+    }
+    .academy-hero h1 br {
+        display: none;
+    }
+    .academy-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+        margin-inline: auto;
+        max-width: 340px;
+        width: 100%;
+    }
+    .academy-actions > a {
+        justify-content: center;
+        text-align: center;
+    }
+    .academy-offer-card {
+        padding: 20px;
+    }
+    .platform-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .platform-card-actions {
+        flex-direction: column;
+    }
+    .platform-card-actions .platform-button {
+        width: 100%;
+    }
+    .academy-social-links {
+        justify-content: center;
+    }
+    .footer-container .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+@media (max-width: 420px) {
+    .academy-hero {
+        background-position: 62% center;
+        padding-inline: 16px;
+    }
+    .academy-section-heading h2,
+    .academy-strategy-intro h2,
+    .academy-founder-card h2 {
+        font-size: clamp(1.75rem, 8vw, 2.25rem);
+    }
+    .academy-offer-card {
+        padding: 18px;
+    }
+    .membership-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
